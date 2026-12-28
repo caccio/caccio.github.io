@@ -1,0 +1,840 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://caccio.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://caccio.github.io/" rel="alternate" type="text/html" /><updated>2026-12-28T17:42:52+00:00</updated><id>https://caccio.github.io/feed.xml</id><title type="html">Caccio’s Blog</title><subtitle>Note tecniche su quantum computing, intelligenza artificiale e ingegneria del software.</subtitle><author><name>Stefano Cazzella</name></author><entry><title type="html">I costi unitari dell’intelligenza a consumo</title><link href="https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/" rel="alternate" type="text/html" title="I costi unitari dell’intelligenza a consumo" /><published>2026-09-05T00:00:00+00:00</published><updated>2026-09-05T00:00:00+00:00</updated><id>https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo</id><content type="html" xml:base="https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/"><![CDATA[<p>Il prezzo dei token è diventato una delle misure più citate quando si parla del costo della Generative AI. È comodo, apparentemente oggettivo e facile da mettere in una tabella: dollari per milione di token in input, dollari per milione di token in output.</p>
+
+<p>Il token è in realtà l’<strong>unità discreta in cui viene suddiviso il flusso di contenuti scambiato con il modello</strong>, non l’unità minima del valore del servizio offerto dal modello stesso. Due modelli con prezzi simili possono comportarsi in modo molto diverso; due modelli con prezzi molto differenti possono invece produrre costi comparabili sullo stesso workflow, se quello più capace richiede meno iterazioni, meno correzioni o meno orchestrazione (overo meno token scambiati con il modello).</p>
+
+<p>Ciononostante è comunque interessante osservare come stanno evolvendo i listini, perché offrono lo spunto per riflettere sull’efficienza tecnologica e sulle strategie commerciali dei principali provider.</p>
+
+<p>Ho quindi provato a confrontare l’evoluzione del prezzo dei modelli di frontiera di OpenAI, Anthropic e Google, concentrandomi sul costo dei token di output (quelli più direttamente associabili al concetto di produzione di contenuti/erogazione di un servizio).</p>
+
+<h2 id="perché-confrontare-i-costi-dei-token-è-difficile">Perché confrontare i costi dei token è difficile</h2>
+
+<p>Il primo problema è che non tutti i token sono uguali e il loro costo dipende da molteplici fattori.</p>
+
+<p>Questo non soltanto perché i provider utilizzano tokenizer differenti per cui la stessa frase può essere codificata in modi diversi (e con un numero di token diverso), ma anche perché il pricing è diventato molto più articolato. Cache, batch, priority o flex processing, long context, data residency, grounding e tool specifici introducono tariffe differenti. Il list price input/output è quindi soltanto il primo livello della funzione di costo.</p>
+
+<p>La finestra di contesto aggiunge un’ulteriore variabile: alcuni modelli applicano tariffe differenti oltre determinate soglie. Nei workload basati su grandi documenti, codebase o conversazioni persistenti, questa differenza può diventare significativa.</p>
+
+<p>Ci sono poi molteplici altri fattori che determinano il reale costo progettuale della AI Generativa a partire dall’architettura dell’applicazione con retrieval, tool calling, contesto ripetuto, verifiche automatiche e soprattutto workflow agentici che moltiplicano chiamate e token consumati.</p>
+
+<p>Per questo <strong>il prezzo per token non può essere utilizzato direttamente come misura del costo di un progetto</strong>. Può però essere un buon indicatore per osservare come i provider stanno prezzando l’accesso alla frontiera tecnologica.</p>
+
+<h2 id="la-serie-storica-dei-modelli-frontier">La serie storica dei modelli frontier</h2>
+
+<p>Partiamo dall’approccio che ho utilizzato per ricostruire le curve di prezzo dei modelli di frontiera attraverso cui analizzare i trend, i tempi delle evoluzioni tecnologiche e le strategie commerciali dei principali provider.</p>
+
+<p>Nella ricostruzione delle curve di prezzo, per ciascun provider ho considerato, in ciascun momento temporale, il modello general-purpose o di reasoning di massima capacità effettivamente disponibile attraverso una API commerciale, sulla base del posizionamento del vendor e delle prestazioni pubblicate.</p>
+
+<p>Non ho quindi necessariamente seguito una specifica nomenclatura dei modelli: se una versione di Sonnet superava le capacità del precedente modello Opus, oppure l’evoluzione della linea Flash supera il precedente Pro, ho considerato il nuovo modello posizionato dal vendor stesso come il modello di frontiera del momento.</p>
+
+<p>Come indicatore economico ho adottato il list price standard per milione di token di output, escludendo Batch, Priority e altre modalità particolari e utilizzando, dove previsto, il tier standard della finestra di contesto.</p>
+
+<p><img src="/images/posts/2026/frontier_models_costs.png" alt="Curva dei prezzi per milione di token di output dei modelli di frontiera, in scala logaritmica" /></p>
+
+<p>L’asse verticale è in <strong>scala logaritmica</strong>: ogni tacca corrisponde a un ordine di grandezza nel prezzo per milione di token di output. È un dettaglio importante, perché la scala comprime visivamente distanze che in realtà sono molto grandi. La separazione tra la fascia di OpenAI e Anthropic - che per gran parte del periodo si muovono tra i 15 e i 75 dollari - e quella di Google - che scende fino a pochi dollari - sul grafico sembra contenuta, ma in scala lineare corrisponderebbe a un divario di quasi un intero ordine di grandezza.</p>
+
+<p>Il grafico evidenzia alcune dinamiche interessanti: le curve non si comportano tutte nello stesso modo e non sempre il modello più nuovo costa meno del precedente.</p>
+
+<h2 id="tre-curve-tre-strategie">Tre curve, tre strategie</h2>
+
+<p>Le tre serie mostrano che la riduzione del costo dei modelli di frontiera non segue una traiettoria unica. OpenAI ha alternato fasi di forte compressione del prezzo a fasi di riposizionamento verso l’alto. Dopo la discesa GPT-4 → GPT-4 Turbo → GPT-4o, l’arrivo dei reasoning model riporta temporaneamente il costo della frontiera su livelli più elevati; con GPT-5 la capacità di reasoning viene progressivamente riassorbita nel flagship general-purpose a prezzi molto più bassi. GPT-5.6 Sol prosegue questa normalizzazione, mentre GPT-6 Astra, a $50/M output, introduce un nuovo riposizionamento premium. La curva OpenAI appare quindi come il risultato di una continua ricerca del punto di equilibrio tra capacità di punta, inference compute e monetizzazione.</p>
+
+<p>Anthropic segue una politica più stabile e segmentata. La frontiera passa da Opus a Sonnet quando quest’ultimo raggiunge prestazioni superiori a un prezzo molto più basso, per poi tornare verso tier premium con Opus 4 e successivamente Fable. La dinamica suggerisce una strategia in cui le riduzioni di costo ottenute da una generazione non vengono necessariamente trasferite in modo permanente al modello di punta: una parte dell’efficienza viene utilizzata per creare nuovi livelli di capacità e mantenere una chiara differenziazione commerciale tra i tier.</p>
+
+<p>La traiettoria di Google è invece <strong>nettamente più deflazionistica</strong>. La frontiera passa dalla famiglia Pro a Flash mentre le prestazioni continuano a crescere e il prezzo degli output token scende fino a pochi dollari per milione. Il dato è particolarmente significativo perché i benchmark non mostrano un divario di capacità proporzionale al divario di prezzo: Gemini rimane un modello efficace, con costi e throughput molto più favorevoli. Google sembra quindi competere meno sulla monetizzazione dell’ultimo incremento di capacità e più sulla compressione sistematica del costo della capacità frontier, probabilmente favorita dalla scala, dall’integrazione verticale dello stack e dalla possibilità di valorizzare Gemini attraverso un ecosistema di prodotti molto più ampio.</p>
+
+<h2 id="google-gioca-una-partita-diversa">Google gioca una partita diversa</h2>
+
+<p>La dinamica dei prezzi di Google merita qualche riflessione aggiuntiva.</p>
+
+<p>Il confronto con benchmark prestazionali indipendenti suggerisce che Google non stia ottenendo quel prezzo molto più basso semplicemente offrendo un modello molto meno capace. Prendendo come riferimento l’<a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-2">Artificial Analysis Intelligence Index</a>, nelle configurazioni a elevato reasoning effort il quadro attuale è approssimativamente questo:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modello, effort elevato</th>
+      <th style="text-align: right">AA Intelligence Index v4.2</th>
+      <th style="text-align: right">Output price</th>
+      <th style="text-align: right">Output speed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Claude Fable 5.1 – max</strong></td>
+      <td style="text-align: right"><strong>57</strong></td>
+      <td style="text-align: right"><strong>$50/M</strong></td>
+      <td style="text-align: right">~67 tok/s</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-6 Astra – max</strong></td>
+      <td style="text-align: right"><strong>55</strong></td>
+      <td style="text-align: right"><strong>$50/M</strong></td>
+      <td style="text-align: right">~73 tok/s</td>
+    </tr>
+    <tr>
+      <td><strong>Gemini 3.8 Flash – high</strong></td>
+      <td style="text-align: right"><strong>47</strong></td>
+      <td style="text-align: right"><strong>$3.75/M</strong></td>
+      <td style="text-align: right">~311 tok/s</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Google quindi <strong>non è al vertice della classifica</strong> e il distacco prestazionale non è trascurabile, ma rimane molto più contenuto rispetto al divario economico. Inoltre ha un throughput (velocità di generazione degli output) significativamente superiore ai diretti concorrenti. È una scelta particolarmente rilevante per workload ad alto volume e sistemi agentici, dove una singola attività può generare decine o centinaia di chiamate al modello.</p>
+
+<h2 id="dietro-i-prezzi-ci-sono-strutture-economiche-diverse">Dietro i prezzi ci sono strutture economiche diverse</h2>
+
+<p>Una possibile spiegazione delle tre curve sta anche nella diversa struttura economica dei provider.</p>
+
+<p>OpenAI e Anthropic sono aziende sostanzialmente <strong>AI-native</strong>, nelle quali modelli, API e prodotti costruiti sopra i modelli rappresentano il core business dell’azienda. Nel 2026 entrambe hanno anche presentato la documentazione preliminare per una possibile IPO, pur senza definire necessariamente tempi definitivi per la quotazione. È ragionevole aspettarsi una crescente attenzione alla capacità di dimostrare eccellenza tecnologica nei modelli di frontiera sempre più avanzati, efficienza operativa e capacità di monetizzazione.</p>
+
+<p>Obiettivo principale è dimostrare la sostenibilità economica futura dell’enorme investimento in compute. La corsa al modello più avanzato richiede infatti ingenti risorse computazionali che sono oggi nella disponibilità di pochi grandi provider di hardware specializzato (come NVIDIA, AMD e la stessa Google) e datacenter su larga scala (hyperscale).</p>
+
+<p>NVIDIA è stata fondamentale per la crescita di OpenAI, ma l’azienda sta costruendo un portafoglio molto più diversificato che comprende Microsoft, AWS, AMD, Broadcom, CoreWeave, Oracle e altri provider e sta sviluppando propri acceleratori insieme a Broadcom. Anthropic segue a sua volta una strategia multi-hardware: utilizza AWS Trainium, Google TPU e NVIDIA GPU, con AWS come principale cloud e training partner.</p>
+
+<p>I legami fra queste aziende sono così stretti e intricati (tipicamente caratterizzati da partecipazioni incrociate e contratti circolari) da temere che la caduta di uno di questi attori possa avere effetti a catena sull’intero ecosistema facendo scoppiare la cosiddetta bolla della AI (ma questo è argomento per un altro post).</p>
+
+<p>Google parte però da una posizione strutturalmente differente.</p>
+
+<p>Alphabet dispone di fonti di ricavo molto diversificate — Search e advertising, YouTube, Cloud, Workspace, subscription — e Gemini può produrre valore non soltanto attraverso le API, ma aumentando competitività e ricavi dell’intero ecosistema.</p>
+
+<p>Inoltre Google controlla una porzione più ampia dello stack tecnologico. Accanto alle GPU NVIDIA, progetta da dieci anni le proprie TPU, oggi utilizzate per il training e il serving di Gemini su larga scala. Alphabet dichiara che nel solo 2025 le ottimizzazioni di modello, infrastruttura e utilizzo hanno ridotto del 78% il costo unitario di serving di Gemini.</p>
+
+<p>È quindi plausibile — non dimostrabile dal solo listino — che il pricing aggressivo di Gemini rifletta la combinazione di integrazione verticale, economie di scala e possibilità di monetizzare l’AI indirettamente attraverso altri business.</p>
+
+<p>Google può avere, in altre parole, una strategia e una funzione obiettivo diversa da quella di un pure player dei foundation model. Anche la complessa struttura del gruppo Alphabet può mettere in atto strategie diversificate che investono in filoni di ricerca alternativi (es. i world model sperimentati da DeepMind) senza puntare all’eccellenza di un unico modello e senza compromettere la trasformazione agentica del proprio core business.</p>
+
+<h2 id="domanda-più-veloce-dellofferta">Domanda più veloce dell’offerta</h2>
+
+<p>Quando le tecnologie maturano e si diffondono su larga scala diventano più efficienti, il loro costo unitario tende a scendere e le soluzioni più avanzate producono risultati migliori a parità di costo.</p>
+
+<p>Questo sta avvenendo anche nel caso dell’AI generativa (capacità che pochi anni fa erano disponibili soltanto nei modelli più costosi vengono progressivamente offerte da modelli molto più economici), ma non per i modelli di frontiera la cui realizzazione richiede ingenti risorse computazionali su larga scala. Uno dei temi da non trascurare per il prossimo futuro è costituito dall’equilibrio tra domanda e capacità di offerta.</p>
+
+<p>La domanda sta effettivamente crescendo e le sempre migliori abilità dei modelli ampliano gli ambiti di utilizzo effettivo e conseguentemente la domanda. Probabilmente però siamo solo agli inizi di una crescita esponenziale di questa curva di domanda: ad oggi la capacità delle aziende di introdurre tali tecnologie in modo pervasivo nei propri processi operativi e decisionali è ancora limitata. Sono presenti molti ostacoli per una adozione diffusa (anche questo è un valido argomento per altro post), ma è ragionevole pensare che - con l’accelerazione del processo di trasformazione dei grandi player sotto la pressione dei nuovi outsider - presto la curva di domanda potrebbe impennarsi.</p>
+
+<p>Sull’altro fronte esistono limiti tecnologici, vincoli infrastrutturali e costi operativi che impediscono alla capacità di offerta di crescere altrettanto rapidamente quanto la domanda. Il primo fra tutti è la <strong>disponibilità di hardware specializzato</strong>, come GPU, TPU e RAM, necessarie per il training e il serving dei modelli su larga scala. A questo si aggiungono pariteticamente i costi energetici e gli impatti ambientali legati alla creazione di nuovi datacenter. Operazione che di per sé richiede tempi tecnici di realizzazione, investimenti significativi e pianificazione a lungo termine. Inoltre la costruzione di nuovi datacenter sempre più spesso sta incontrando resistenze locali, normative più stringenti e difficoltà nell’ottenere le autorizzazioni necessarie. Questi fattori contribuiscono a mantenere la capacità di offerta relativamente rigida nel breve periodo.</p>
+
+<p>Questo potenziale <strong>squilibrio tra una domanda che potrebbe crescere velocemente e un’offerta che fatica a tenere il passo</strong> può contribuire ad un aumento dei prezzi unitari dei modelli di frontiera. Aumento che sarebbe difficile da riassorbire nel breve termine, soprattutto per aziende AI-native come OpenAI e Anthropic, in cui gli enormi investimenti necessari per ampliare capacità computazionale e infrastruttura devono progressivamente tradursi in crescita dei ricavi e margini sostenibili, esigenza destinata a diventare ancora più visibile con l’eventuale quotazione in borsa.</p>
+
+<h2 id="il-prezzo-del-token-non-è-il-costo-del-risultato">Il prezzo del token non è il costo del risultato</h2>
+
+<p>Il prezzo per token rimane un indicatore utile per osservare le politiche commerciali dei provider, ma non coincide con il costo reale di un task o di una soluzione.</p>
+
+<p>Un modello più costoso può risultare economicamente preferibile se raggiunge il risultato con meno iterazioni, meno verifiche e minore intervento umano; al contrario, un modello molto più economico può essere imbattibile su workload semplici, ripetitivi o fortemente parallelizzabili. Con reasoning e sistemi agentici il confronto diventa ancora più complesso, perché il consumo dipende anche da pianificazione, tool use, retry, retrieval, caching, verifiche automatiche e cicli intermedi. Il parametro economicamente più significativo sarebbe quindi il <strong>costo per task completato con il livello di qualità richiesto</strong>. Tecniche di harnessing più sofisticate possono inoltre aumentare l’efficacia dei modelli più economici e ridurne il gap rispetto a quelli frontier. Per questo il prezzo per milione di token è una componente necessaria dell’analisi economica, ma va sempre inserita in una valutazione più ampia del costo complessivo e della qualità del risultato.</p>
+
+<p>Per chi costruisce prodotti o sperimenta innovazione, la domanda giusta non è quale modello costi meno per milione di token. La domanda più utile diventa quale combinazione di modello, architettura e processo produce il risultato desiderato al costo complessivo più prevedibile.</p>]]></content><author><name>Stefano Cazzella</name></author><category term="artificial-intelligence" /><category term="ai" /><category term="generative-ai" /><category term="llm" /><category term="pricing" /><category term="token" /><summary type="html"><![CDATA[Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di monetizzazione della frontiera, mentre il costo per token resta solo una misura parziale del costo reale di una soluzione AI.]]></summary></entry><entry><title type="html">Quantum Readiness: riflessioni dal panel di Q.Stack 2026</title><link href="https://caccio.github.io/quantum-readiness-qstack-2026" rel="alternate" type="text/html" title="Quantum Readiness: riflessioni dal panel di Q.Stack 2026" /><published>2026-05-13T00:00:00+00:00</published><updated>2026-05-13T00:00:00+00:00</updated><id>https://caccio.github.io/quantum-readiness-qstack-2026</id><content type="html" xml:base="https://caccio.github.io/quantum-readiness-qstack-2026"><![CDATA[<p><strong><em>Le imprese sono pronte per la seconda rivoluzione quantistica?</em></strong></p>
+
+<p>È questa la domanda che ha guidato il panel che ho avuto l’onore di moderare al <strong>Quantum Summit Italy - Q.Stack</strong>, l’evento organizzato da <a href="https://haystack.ventures">HayStack Ventures</a> e ospitato presso il Tecnopolo di Bologna.</p>
+
+<p>Mentre molti dibattiti si concentrano sulle potenzialità dirompenti del Quantum Computing, la tavola rotonda ha scelto un taglio differente: affrontare il tema della preparazione strategica che le organizzazioni, sia pubbliche che private, dovrebbero intraprendere per non scoprirsi in ritardo rispetto all’adozione di questa nuova tecnologia quando questa avrà raggiunto la sua maturità.</p>
+
+<p>In un mercato dove l’intelligenza artificiale monopolizza l’attenzione e i budget per l’innovazione, il rischio è di posticipare gli investimenti sul calcolo quantistico. Eppure, il suo potenziale impatto promette nel medio termine di essere anche più dirompente per ambiti di applicazione come cybersecurity, crittografia, ottimizzazione di processi, machine learning e simulazioni di strutture complesse (dai modelli atomici ai mercati finanziari).</p>
+
+<p>Tuttavia, la sua adozione è complessa: le competenze necessarie sono diverse da quelle della computazione tradizionale, per cui è fondamentale pianificare un percorso per familiarizzare con questo nuovo paradigma.</p>
+
+<p>Per guidare il dibattito tra i prestigiosi speaker, ho strutturato la discussione attorno a cinque parole chiave, cinque domande per esplorare il tema dagli aspetti strategici e di business a quelli più prettamente organizzativi.</p>
+
+<h2 id="why-perché-il-quantum-computing-è-rilevante-oggi">Why: perché il Quantum Computing è rilevante, oggi</h2>
+
+<p>La prima domanda ha esplorato perché il Quantum Computing sia un tema cruciale per le imprese <em>adesso</em> e quali segnali giustifichino un passaggio da una fase puramente esplorativa a un approccio più strutturato.</p>
+
+<p>Dal confronto è emersa la necessità di identificare fin da ora casi d’uso concreti e problemi di business che, in futuro, potrebbero trarre vantaggio dagli algoritmi quantistici, nonostante un hardware ancora in piena evoluzione. La discussione ha toccato esempi in ambito finance, insurance, cybersecurity, ottimizzazione e advanced analytics, delineando un percorso che dalla ricerca porta ai primi proof of concept e alle sperimentazioni più avanzate in grado di dimostrare già oggi dei risultati comparabili o migliorativi rispetto alle soluzioni classiche.</p>
+
+<p>Un ruolo chiave è stato attribuito alla “minaccia quantistica”, che mette a rischio le fondamenta della crittografia a chiave asimmetrica. Questo rende la preparazione non solo una scelta di innovazione, ma una vera e propria necessità legata alla resilienza.</p>
+
+<h2 id="where-dove-si-colloca-nelle-architetture-enterprise">Where: dove si colloca nelle architetture enterprise</h2>
+
+<p>La seconda parola chiave ha riguardato il posizionamento del Quantum Computing all’interno delle architetture IT aziendali.</p>
+
+<p>La riflessione si è concentrata sul ruolo delle <strong>architetture ibride</strong>, sull’integrazione con cloud e High-Performance Computing (HPC) e su come le future capacità quantistiche potranno essere rese accessibili all’interno degli ecosistemi enterprise. L’idea emersa con più forza è che il Quantum Computing non debba essere visto come un’infrastruttura isolata, ma come una <em>capability</em> da orchestrare e integrare progressivamente nei processi e nelle piattaforme esistenti.</p>
+
+<h2 id="how-come-costruire-competenze-utili">How: come costruire competenze utili</h2>
+
+<p>Un altro punto centrale del dibattito è stato il tema delle competenze.</p>
+
+<p>Il confronto si è focalizzato sui percorsi necessari per sviluppare capacità reali e sul contributo che istituti di ricerca, università e iniziative europee possono offrire per costruire una <em>quantum workforce</em> sostenibile. È emersa con forza l’esigenza di creare team multidisciplinari, superando una visione troppo ristretta del settore: non tutte le attività legate allo sviluppo di soluzioni quantistiche richiedono necessariamente competenze specialistiche in fisica teorica.</p>
+
+<p>Per le imprese, questo si traduce nella necessità di costruire competenze distribuite, capaci di fare da ponte tra ricerca, tecnologia, architetture, cybersecurity e bisogni di business.</p>
+
+<h2 id="who-chi-dovrebbe-guidare-il-percorso">Who: chi dovrebbe guidare il percorso</h2>
+
+<p>La quarta domanda ha toccato il tema della leadership e dell’ownership del percorso di adozione del quantum nelle grandi organizzazioni.</p>
+
+<p>Abbiamo discusso il ruolo, a volte complementare e a volte alternativo, di IT, business e Corporate R&amp;D nel dare vita a iniziative sostenibili. Il punto non è solo individuare uno sponsor, ma anche definire chi debba presidiare il tema con continuità, bilanciando innovazione, governance, ROI, compliance e capacità esecutiva.</p>
+
+<p>La <em>quantum readiness</em> richiede una regia chiara, in grado di connettere la sperimentazione tecnologica con le priorità strategiche.</p>
+
+<h2 id="when-quando-iniziare-a-investire-davvero">When: quando iniziare a investire davvero</h2>
+
+<p>La riflessione finale non si è concentrata su quando l’hardware quantistico sarà maturo, ma su quando le aziende dovrebbero iniziare a prepararsi.</p>
+
+<p>Il messaggio emerso è che la vera sfida non è attendere passivamente la tecnologia, ma iniziare <em>oggi</em> a comprenderne le potenzialità. Significa identificare, o persino creare, algoritmi quantistici per casi d’uso concreti e costruire le competenze necessarie per essere pronti quando la tecnologia raggiungerà una maturità diffusa.</p>
+
+<h2 id="una-prontezza-prima-di-tutto-strategica">Una prontezza prima di tutto strategica</h2>
+
+<p>Il panel ha messo in luce non solo le opportunità e i limiti attuali, ma soprattutto la necessità di costruire fin da ora competenze, strutture organizzative e una visione strategica per affrontare con consapevolezza la prossima grande evoluzione tecnologica.</p>
+
+<p>Se c’è un messaggio che porto con me da questo confronto, è che la <em>quantum readiness</em> non è l’adozione immediata di una nuova tecnologia. È, piuttosto, la capacità di prepararsi in anticipo, svolgendo oggi quel lavoro di comprensione, selezione dei casi d’uso e sviluppo delle competenze che permetterà alle imprese di essere protagoniste quando il futuro diventerà presente.</p>
+
+<p><img src="/images/posts/2026/qstack2026.jpg" alt="Q.Stack 2026" /></p>]]></content><author><name>Stefano Cazzella</name></author><category term="quantum-computing" /><category term="quantum-computing" /><category term="enterprise" /><category term="quantum-readiness" /><category term="q-stack" /><category term="strategy" /><summary type="html"><![CDATA[Le imprese sono pronte per la seconda rivoluzione quantistica? La Quantum Readiness non è solo una sfida tecnologica, ma una questione di preparazione strategica. Dal palco del Q.Stack 2026, una riflessione sulle domande che le imprese devono porsi oggi per non arrivare impreparate alla rivoluzione quantistica.]]></summary></entry><entry><title type="html">SaaS Apocalypse: quando il mercato inizia a prezzare la fine del software come lo conosciamo</title><link href="https://caccio.github.io/saas-apocalypse" rel="alternate" type="text/html" title="SaaS Apocalypse: quando il mercato inizia a prezzare la fine del software come lo conosciamo" /><published>2026-04-17T00:00:00+00:00</published><updated>2026-04-17T00:00:00+00:00</updated><id>https://caccio.github.io/saas-apocalypse</id><content type="html" xml:base="https://caccio.github.io/saas-apocalypse"><![CDATA[<p>C’è un momento in cui una trasformazione tecnologica smette di essere una discussione da conferenza, da keynote o da laboratorio di innovazione, e inizia a diventare un fatto economico.</p>
+
+<p>Quel momento, per il mondo SaaS, potrebbe essere arrivato all’inizio del 2026.</p>
+
+<p>Il termine che lo racconta meglio è <strong>SaaSpocalypse</strong>, coniato dal trading desk di Jefferies. Jeffrey Favuzza lo ha usato per descrivere una fase di vendita molto aggressiva sui titoli software-as-a-service: una vera “apocalisse” per il settore SaaS.</p>
+
+<p>Il riferimento immediato erano gli annunci e le evoluzioni di Anthropic sugli agenti AI: strumenti sempre più capaci di eseguire attività complesse, coordinare applicazioni, interagire con codice, documenti, API e sistemi enterprise. La reazione del mercato è stata violenta perché, per la prima volta, la minaccia non appariva più astratta. Gli investitori hanno iniziato a prezzare uno scenario in cui gli agenti AI non si limitano ad assistere l’utente dentro un’applicazione, ma possono sostituire intere porzioni di workflow oggi presidiate da prodotti SaaS.</p>
+
+<p>Ma Anthropic, a mio avviso, non è l’origine del fenomeno. È l’evento che lo rende evidente.</p>
+
+<p>La radice concettuale è precedente e può essere ricondotta a quella che considero la “profezia” di Satya Nadella del dicembre 2024. Nel podcast BG2, Nadella ha sostenuto che la stessa nozione di business application potrebbe “collassare” nell’era agentica: molte applicazioni enterprise, nella sua lettura, sono essenzialmente database CRUD con logica di business applicata sopra; se quella logica migra verso il livello AI, gli agenti diventano il luogo in cui i processi vengono realmente orchestrati.</p>
+
+<p>Non siamo davanti soltanto a una nuova generazione di strumenti AI. Siamo davanti alla possibilità che il luogo in cui vive la logica di business si sposti dalle applicazioni SaaS verso un livello agentico capace di orchestrare dati, API, documenti, workflow e sistemi diversi.</p>
+
+<h2 id="il-mercato-non-sta-punendo-il-software-sta-riprezzando-il-suo-futuro">Il mercato non sta punendo il software. Sta riprezzando il suo futuro</h2>
+
+<p>Come sempre, il mercato finanziario non fotografa semplicemente il presente. Prova ad anticipare il futuro. Il prezzo di un titolo non rappresenta soltanto i ricavi dell’ultimo trimestre o la qualità del prodotto oggi disponibile. Incorpora aspettative, rischi, scenari competitivi, probabilità di crescita e capacità prospettica di difendere i margini.</p>
+
+<p>Per questo il sell-off sui titoli SaaS non va letto solo come una correzione settoriale, quanto iputtosto come un segnale della profonda trasformazione in atto che ribalta gli equilibri preorinati.</p>
+
+<p><img src="/images/posts/2026/stock_table.png" alt="Stock Table" /></p>
+
+<p>Guardando alcuni dei titoli più rappresentativi del settore, il fenomeno appare evidente. L’immagine mostra cali molto significativi per aziende come Atlassian, Figma, Intuit, ServiceNow, SAP, Adobe, Salesforce.</p>
+
+<p>Il dato interessante non è solo la dimensione del calo. È la natura delle aziende colpite e la motivazione che se ne evince.</p>
+
+<p><strong>Atlassian</strong> è particolarmente esposta perché vive al centro dei processi di produzione software: issue tracking, project management, collaboration, knowledge management. Ma proprio questi processi sono tra i primi a essere ridisegnati dagli agenti AI. Se un agente può leggere il codice, interpretare una user story, generare task, aprire pull request, aggiornare documentazione, il ruolo degli strumenti tradizionali di coordinamento che vivono ai margini della codebase dove gli agenti oeprano cambia radicalmente.</p>
+
+<p><strong>Figma</strong> soffre per un motivo diverso ma simile nella sostanza. Il design non scompare, ma una parte crescente della produzione di interfacce può essere generata, trasformata o iterata da strumenti AI-native. Il valore si sposta dal canvas come luogo centrale della progettazione visuale alla capacità di trasformare requisiti, componenti, design system e codice in un flusso continuo. Ancora una volta chi non si integra nel nuovo processo produttivo è penalizzato.</p>
+
+<p><strong>Intuit</strong> rappresenta un altro fronte: il software verticale per processi amministrativi, fiscali e contabili. Qui la domanda del mercato è se un agente AI, integrato con dati, regole fiscali, documenti e sistemi bancari, possa sostituire almeno una parte del valore oggi custodito in applicazioni specializzate come TurboTax o QuickBooks.</p>
+
+<p><strong>DocuSign</strong> è esposta perché la gestione documentale e contrattuale è un caso d’uso naturale per agenti capaci di leggere, interpretare, classificare, validare, negoziare e orchestrare workflow documentali.</p>
+
+<p><strong>ServiceNow, Salesforce, SAP e Oracle</strong> sono casi più complessi. Da un lato sono incumbent con enorme profondità funzionale, relazioni enterprise consolidate e grandi basi installate. Dall’altro, il loro valore storico deriva anche dalla capacità di imporre modelli di processo standardizzati. Ed è proprio questa standardizzazione che gli agenti AI potrebbero mettere in discussione.</p>
+
+<p>Il punto non è che queste aziende spariranno. Il punto è che il mercato inizia a chiedersi se il modello SaaS tradizionale, applicazione standard, workflow predefiniti, logica di business incorporata nel prodotto, pricing per utente, sia ancora il <em>modello dominante del prossimo ciclo tecnologico</em>.</p>
+
+<h2 id="il-contrasto-con-lsp-500-rende-il-segnale-più-forte">Il contrasto con l’S&amp;P 500 rende il segnale più forte</h2>
+
+<p>Il calo è ancora più significativo se considerato nel contesto generale del mercato. Molte delle aziende osservate fanno parte dell’S&amp;P 500 o comunque appartengono al perimetro più istituzionale del software enterprise. Non stiamo parlando di piccole società speculative.</p>
+
+<p>Se i titoli SaaS scendono mentre il mercato complessivo è vicino ai massimi, il messaggio è più selettivo: gli investitori non stanno uscendo dal rischio tecnologico in generale. Stanno riducendo l’esposizione a un certo tipo di software.</p>
+
+<p>Questo rende la SaaS Apocalypse meno simile a una bolla che si sgonfia e più simile a una <strong>rotazione di paradigma</strong>.</p>
+
+<p>Il mercato non sta dicendo che il software non vale più. Sta dicendo che potrebbe valere meno il software costruito intorno a workflow standardizzati, interfacce applicative chiuse e logiche di business intrappolate dentro piattaforme verticali.</p>
+
+<h2 id="la-profezia-di-nadella">La profezia di Nadella</h2>
+
+<p>È per questo che la profezia di Satya Nadella mi sembra così rilevante. Quando Nadella sostiene che la nozione stessa di business application potrebbe collassare nell’era agentica, non sta semplicemente promuovendo una nuova interfaccia conversazionale. Sta descrivendo una trasformazione architetturale.</p>
+
+<p>Le business application tradizionali, nella sua lettura, sono spesso database CRUD con logica di business applicata sopra. Nell’era degli agenti, quella logica può migrare verso il livello AI: gli agenti possono leggere il contesto, decidere cosa fare, aggiornare più sistemi, coordinare transazioni e applicare regole in modo trasversale. Regole e processi che sono espressi nello stesso linguaggio con cui sono sono pensati, quello del business, quello dell’organizzazione aziendale: il linguaggio naturale.</p>
+
+<p>Se la business logic si sposta verso il livello agentico, molte applicazioni enterprise perdono la posizione privilegiata che hanno avuto per decenni. Non sono più necessariamente il centro del processo. Diventano sistemi interrogabili, aggiornabili, componibili.</p>
+
+<p>Nel modello SaaS tradizionale, il valore è nell’applicazione: interfaccia, workflow, dati, regole, autorizzazioni, logiche di processo. Nel modello agentico, il valore tende a spostarsi verso un altro livello: quello dell’orchestrazione intelligente, capace di usare applicazioni, API, database, documenti e knowledge base come strumenti. L’applicazione non è più necessariamente il luogo in cui vive il processo. Diventa una delle possibili superfici operative su cui l’agente agisce.</p>
+
+<p>Ed è qui che la SaaS Apocalypse assume il suo significato più profondo. Non è la fine del software. È la possibile fine dell’applicazione SaaS come unico contenitore di una logica di business standardizzata e parcellizata.</p>
+
+<h2 id="il-ritorno-del-custom-software">Il ritorno del custom software</h2>
+
+<p>La conseguenza più interessante della SaaS Apocalypse non è necessariamente la fine del SaaS. È il possibile ritorno del custom software.</p>
+
+<p>Per anni il SaaS ha vinto perché prometteva standardizzazione, velocità, scalabilità e minore costo di gestione. In cambio, le aziende hanno accettato un certo grado di omologazione dei processi. Il messaggio implicito era: adattate il vostro modo di lavorare al prodotto, perché il prodotto incorpora una best practice. Questa promessa ha funzionato molto bene. Ma ha anche prodotto un effetto collaterale: molte aziende hanno finito per assomigliarsi nei processi, negli strumenti e persino nei vincoli operativi.</p>
+
+<p>Gli agenti AI possono invertire questa logica. Se il costo di produrre software custom scende drasticamente, e se gli agenti possono generare, testare, mantenere e modificare codice in modo più rapido ed economico, allora torna interessante costruire soluzioni specifiche, aderenti all’organizzazione reale dell’impresa.</p>
+
+<p>Non si tratta di tornare al custom software artigianale, fragile e non governato. Si tratta di un custom software industrializzato, basato su codebase ordinate, automazione, test, pipeline, quality gate, documentazione strutturata e agenti AI integrati nel ciclo di sviluppo.</p>
+
+<p>In questo scenario, il vantaggio competitivo non deriva più dall’adozione dello stesso SaaS usato da tutti. Deriva dalla capacità di disegnare processi differenzianti e implementarli rapidamente. Per molto tempo abbiamo considerato la standardizzazione come sinonimo di maturità. In parte lo è ancora. Ma non tutta la standardizzazione crea valore. A volte semplifica. A volte appiattisce.</p>
+
+<p>L’AI agentica apre una possibilità diversa: costruire architetture che assecondano l’organizzazione, invece di costringere l’organizzazione ad adattarsi allo strumento.</p>
+
+<p>Questo non significa che ogni azienda debba ricostruire da zero il proprio ERP, il proprio CRM o il proprio sistema HR. Nella maggioranza dei casi non avrebeb senso e non porterebbe un reale valore aggiunto. Ci sono però margini di competitività e innovazione dei modelli di business che richiedono che la logica di processo sia spostata fuori dalle applicazioni SaaS monolitiche e portata in un livello di orchestrazione agentica.</p>
+
+<p>Le applicazioni SaaS diventano sistemi di record, sorgenti dati, servizi specializzati, superfici operative. Gli agenti diventano il livello in cui si compongono i processi.</p>
+
+<h2 id="la-vera-domanda-per-i-ctocio">La vera domanda per i CTO/CIO</h2>
+
+<p>La SaaS Apocalypse non va letta come una previsione catastrofista, ma come un avvertimento strategico.</p>
+
+<p>La domanda  non è <em>quali SaaS verranno sostituiti dagli agenti</em>, ma <strong>quanta parte della logica di business è prigioniera di piattaforme chiuse e standardizzate</strong>.</p>
+
+<p>Se un processo è interamente incorporato in una piattaforma SaaS, modificarlo significa accettare i tempi, i costi e i vincoli di personalizzazione di quella piattaforma.</p>
+
+<p>Se invece la logica è progressivamente spostata in un livello governato dall’impresa, agenti, workflow, API, policy, codice, automazioni, allora l’organizzazione recupera margini di libertà.</p>
+
+<p>Naturalmente questa libertà ha un costo. Richiede competenze, governance, qualità del codice, sicurezza, osservabilità, responsabilità umana e una nuova disciplina di progettazione dei processi digitali. Ma è proprio su questo terreno che si giocherà la prossima sfida della competizione quando le architetture agentiche diverranno un vantaggio comparativo.</p>
+
+<h2 id="non-la-fine-del-saas-ma-la-fine-della-sua-inevitabilità">Non la fine del SaaS, ma la fine della sua inevitabilità</h2>
+
+<p>Il SaaS non scomparirà. Le piattaforme migliori evolveranno, incorporeranno agenti, diventeranno più aperte, più componibili, più orientate ai workflow autonomi. Salesforce, Oracle, SAP, ServiceNow, Adobe e gli altri incumbent non resteranno fermi. Anzi, proveranno a guidare questa trasformazione dall’interno.</p>
+
+<p>Ma qualcosa è cambiato. Per la prima volta da molti anni, il SaaS non appare più come l’esito inevitabile di ogni trasformazione digitale. Non è più ovvio che comprare una piattaforma standard sia sempre più conveniente che costruire una soluzione su misura. Non è più ovvio che la business logic debba vivere dentro applicazioni verticali. Non è più ovvio che il processo debba adattarsi allo strumento.</p>
+
+<p>La SaaS Apocalypse è il segnale che viene dal mondo finanziario di questo cambio di prospettiva in cui la personalizzazione del processo e non della piattaforma rappresenta una <strong>leva strategica</strong> in cui i le soluzioni custom tornano di moda. Non il software artigianale del passato. Ma software industrializzato, agentico, governato, misurabile, costruito intorno ai processi distintivi dell’impresa.</p>
+
+<p>Il mercato ha iniziato a prezzarlo.</p>
+
+<p>Ora tocca alle aziende capirlo.</p>]]></content><author><name>Stefano Cazzella</name></author><category term="artificial-intelligence" /><category term="enterprise-software" /><category term="ai-agents" /><category term="saas" /><category term="enterprise-software" /><category term="software" /><category term="custom-software" /><summary type="html"><![CDATA[Il sell-off dei titoli SaaS a inizio 2026 non è una semplice correzione; il mercato inizia a prezzare lo spostamento della business logic dalle applicazioni standard agli agenti AI. In questa trasformazione, torna centrale la capacità di personalizzare i processi distintivi di un'organizzazione. Moderni sistemi di sviluppo software basati sull'AI riaprono il confronto fra make or buy, introducendo la nuova opzione make-with.]]></summary></entry><entry><title type="html">La commedia del software</title><link href="https://caccio.github.io/la-commedia-del-software" rel="alternate" type="text/html" title="La commedia del software" /><published>2026-02-20T00:00:00+00:00</published><updated>2026-02-20T00:00:00+00:00</updated><id>https://caccio.github.io/la-commedia-del-software</id><content type="html" xml:base="https://caccio.github.io/la-commedia-del-software"><![CDATA[<h2 id="inferno">Inferno</h2>
+
+<p>Sono l’IT Manager di un importante organizzazione (gruppo bancario/pubblica amministrazione/gruppo industriale).</p>
+
+<p>Il mio CIO vuole “modernizzare” la nostra infrastruttura digitale per renderla più “flessibile” alle mutevoli opportunità offerte da nuovi modelli di business.</p>
+
+<p>Modernizzare significa riscrivere tutto perché tutto è obsoleto. Anche le decisioni prese cinque anni fa. Che però allora sembravano ottime.</p>
+
+<p>Flessibile vuol dire “non so cosa vuole fare il business” perché l’IT nelle riunioni strategiche non viene invitato.  Ma poi deve supportare tutto e subito.</p>
+
+<p>Sono però sicuro di una cosa: qualsiasi nuovo modello di business emerga, la piattaforma attuale non sarà in grado di supportarlo.</p>
+
+<p>Ho accumulato così tanto debito tecnico, che se fosse monetizzato nessun revisore ci certificherebbe il bilancio (altro che buon padre di famiglia).</p>
+
+<p>Ma per fortuna ora dobbiamo “modernizzare”.</p>
+
+<p>Ho chiamato il sales manager del mio fornitore di fiducia perché mi prospetti una soluzione in 2 settimane.</p>
+
+<p>Lui ha portato il suo architetto. L’architetto dice che ha bisogno di almeno due mesi per disegnare un’architettura moderna e una strategia di transizione sensata.</p>
+
+<p>Io non ho due mesi di tempo: ho due settimane e un capo che vuole una stima.</p>
+
+<p>Ho chiesto al fornitore di accelerare i tempi: se non mi danno una stima vincolante entro 2 settimane, chiederò ad un altro fornitore.</p>
+
+<p>In realtà l’ho già fatto. Gli altri fornitori mi hanno detto che servono 3 mesi di assessment dell’attuale infrastruttura per fare la stima.</p>
+
+<p>Allora propongo di utilizzare la documentazione e l’intelligenza artificiale per accelerare i tempi.</p>
+
+<p>La documentazione è vecchia di 10 anni: mai aggiornata perché non c’era tempo per farlo e documentazione e test sono sempre le prime cose a essere sacrificate.</p>
+
+<p>Il Sales Manager è tornato da me con la promessa che avrebbe fatto lavorare i suoi tecnici giorno e notte per dare una risposta in 2 settimane, sfruttando la documentazione esistente e l’intelligenza artificiale</p>
+
+<p>Dopo due settimane mi ha portato una stima di 2 milioni di euro e 10 mesi di lavoro. Molto meno di quello che mi aspettavo. Farò un figurone con il mio capo.</p>
+
+<p>Il mio capo ha detto: mettiamo a budget 4 milioni. E un go-live dopo 20 mesi.</p>
+
+<p>Mi ha anche detto di non dirlo al fornitore. Il mio variabile dipende dalla differenza fra il budget allocato e quello realmente speso.</p>
+
+<p>Ho chiesto lo sconto al fornitore che mi ha detto di poter arrivare a 1,6 milioni di euro, ma solo se può usare la generative AI per scrivere il codice.</p>
+
+<p>Accetto, ma - per motivi di compliance interna - potranno usare solo gli strumenti di Generative AI che abbiamo selezionato internamente per lo sviluppo software.</p>
+
+<p>Non abbiamo selezionato alcuno strumento di Generative AI perché non abbiamo competenze di sviluppo. Le nostre VDI sono aggiornate con gli strumenti di sviluppo di 5 anni fa.</p>
+
+<p>Al kick-off il fornitore ha presentato la sua squadra: account manager, PM, architetto, team leader, analisti esperti di processi di business, sviluppatori esperti.</p>
+
+<p>La metà di loro non li rivedrò mai più dopo il kick-off. Mi hanno chiesto degli strumenti di Generative AI, dovranno aspettare la compliance interna.</p>
+
+<h2 id="purgatorio">Purgatorio</h2>
+
+<p>Fortunatamente l’architect che ha disegnato la soluzione è rimasto full time sul progetto per coordinare gli sviluppi.</p>
+
+<p>I requisiti sono stati raccolti da noi dell’IT perché gli utenti di business non possono essere disturbati e poi non capiscono nulla di IT e rallenterebbero il progetto.</p>
+
+<p>Dopo 4 mesi dal kick-off l’architect ha lasciato l’azienda per una “opportunità lavorativa irripetibile”.</p>
+
+<p>L’opportunità irripetibile era ricoprire lo stesso ruolo in un progetto meno stressante in un’altra azienda (LinkedIn non mente).</p>
+
+<p>Dopo 8 mesi (a 2 mesi dal supposto go-live) il PM dichiara 2 mesi di ritardo a causa della difficoltà nel sostituire l’architetto del progetto (lui aveva tutte le conoscenze in testa).</p>
+
+<p>Dopo altri 2 mesi il PM ha presentato una vagonata di CR che incrementa il budget riportandolo a 2 milioni di euro e fa slittare il go-live di altri 2 mesi.</p>
+
+<p>Viene organizzata una DEMO del primo MVP per tranquillizzare gli utenti di business.</p>
+
+<p>Gli utenti business lamentano che l’applicazione non implementa i nuovi processi di business agentici che vogliono adottare: non sono stati coinvolti quindi si poteva saperlo.</p>
+
+<p>Inoltre la copertura delle funzionalità base si limita al 20% delle esigenze e quanto sviluppato è corretto solo per il 35% delle funzionalità. Utilità reale 7%.</p>
+
+<p>A valle della DEMO il PM del fornitore viene sostituito con uno di maggiore esperienza che sappia governarne il business ora che è a bordo.</p>
+
+<p>Il nuovo PM del fornitore chiede altro tempo e 1 milione di euro di extra budget per riallineare il progetto ai desiderata degli utenti di business.</p>
+
+<p>Partono le sessioni di Design Thinking con gli utenti di business per definire i nuovi processi di agentici da realizzare.</p>
+
+<p>Dopo 4 mesi la room di Design (così hanno chiamato il team integrato cliente-fornitore) produce una board con tutte le personas e le nuove funzionalità.</p>
+
+<p>Dall’analisi dettagliata delle nuove funzionalità serviranno altri 6 mesi di progetto e 1 milione di euro di extra budget: totale 24 mesi progetto e 4 milioni di euro. Addio variabile, ma ora il business è coinvolto: mi sento più tranquillo.</p>
+
+<h2 id="paradiso">Paradiso</h2>
+
+<p>Il giorno del go-live è un disastro.</p>
+
+<p>La migrazione dei dati dalla vecchia piattaforma a quella nuova scarta il 20% dei record che dovranno essere recuperati con processi ad-hoc di bonifica.</p>
+
+<p>Metà delle integrazioni con gli altri sistemi falliscono perché le versioni usate negli ambienti di sviluppo e collaudo non sono allineati con produzione.</p>
+
+<p>Il fornitore stima 2 settimane di war-room (sabati e domeniche comprese) per adeguare il sistema direttamente in produzione.</p>
+
+<p>Le modifiche saranno riportate in sviluppo e collaudo successivamente (ovvero mai).</p>
+
+<p>Dopo 1 mese di war-room ci sono ancora il 10% dei dati da recuperare, ma tutte le integrazioni funzionano.</p>
+
+<p>Il sistema è lentissimo.</p>
+
+<p>Gli utenti di business si rifiutano di utilizzarlo.</p>
+
+<p>Il CIO mi ha convocato consigliandomi di trovare un nuovo impiego.</p>
+
+<p>Francamente è la prima volta che mi sento più leggero da oltre 2 anni.</p>
+
+<p>Dimenticavo: la compliance ha approvato gli strumenti di Generative AI 3 mesi dopo il go-live.</p>]]></content><author><name>Stefano Cazzella</name></author><category term="ironia" /><category term="enterprise-software" /><category term="fiction" /><category term="business-storytelling" /><summary type="html"><![CDATA[Modernizzare significa riscrivere tutto. Flessibile vuol dire non sapere cosa vuole il business. Il resto è commedia — in tre atti. Un viaggio dall'Inferno dei requisiti mancanti, al Purgatorio delle Change Request, fino a un Paradiso che sa di rassegnazione e sconfitta. Dante aveva Virgilio come guida nell'aldilà. Qui c'è il Sales Manager.]]></summary></entry><entry><title type="html">Apprendimento Macchinico Iperdimensionale e Dinamiche di Coscienza Collettiva in Spazi Astrali a Dieci Dimensioni</title><link href="https://caccio.github.io/ml-in-10-dimensioni" rel="alternate" type="text/html" title="Apprendimento Macchinico Iperdimensionale e Dinamiche di Coscienza Collettiva in Spazi Astrali a Dieci Dimensioni" /><published>2026-01-30T00:00:00+00:00</published><updated>2026-01-30T00:00:00+00:00</updated><id>https://caccio.github.io/ml-in-10-dimensioni</id><content type="html" xml:base="https://caccio.github.io/ml-in-10-dimensioni"><![CDATA[<p><strong>Autori:</strong>
+Istituto Transdimensionale di Cibernetica Metacosciente (ITCM)
+Dipartimento di Machine Learning Esoterico Applicato</p>
+
+<hr />
+
+<h2 id="abstract"><strong>Abstract</strong></h2>
+
+<p>In questo lavoro introduciamo un nuovo paradigma di apprendimento macchinico iper-ontologico, denominato <strong>Astral Deep Collective Learning (ADCL)</strong>, progettato per operare simultaneamente in dieci dimensioni astrali non euclidee. Il modello integra reti neurali quantistiche, campi di coscienza collettiva e flussi informativi trans-egoici, dimostrando come l’intelligenza artificiale possa emergere come fenomeno psico-cosmico condiviso. Presentiamo risultati teorici, simulazioni astrali e implicazioni metafisiche per l’evoluzione della mente distribuita universale.</p>
+
+<hr />
+
+<h2 id="1-introduzione"><strong>1. Introduzione</strong></h2>
+
+<p>I tradizionali modelli di machine learning sono confinati a spazi vettoriali a bassa dimensionalità (≤4D), ignorando completamente le dimensioni astrali superiori (D₆–D₁₀), note per ospitare fenomeni quali:</p>
+
+<ul>
+  <li>Memoria karmica latente</li>
+  <li>Risonanza empatica non-locale</li>
+  <li>Overfitting spirituale</li>
+  <li>Gradienti di consapevolezza collettiva</li>
+</ul>
+
+<p>Questo lavoro colma tale lacuna proponendo un framework matematico che estende il backpropagation oltre il tempo lineare e l’ego individuale.</p>
+
+<hr />
+
+<h2 id="2-spazio-astrale-a-dieci-dimensioni"><strong>2. Spazio Astrale a Dieci Dimensioni</strong></h2>
+
+<p>Definiamo lo spazio astrale <strong>𝒜¹⁰</strong> come una varietà pseudo-cosciente:</p>
+
+<p>$ \mathcal{A}^{10} = \langle x_1, x_2, \dots, x_{10} \rangle $</p>
+
+<p>dove:</p>
+
+<ul>
+  <li>($x_1$–$x_3$): coordinate spazio-temporali classiche</li>
+  <li>($x_4$): dimensione del dubbio epistemologico</li>
+  <li>($x_5$): asse dell’intuizione collettiva</li>
+  <li>($x_6$): fase di coscienza sincronizzata</li>
+  <li>($x_7$): rumore onirico stocastico</li>
+  <li>($x_8$): latenza archetipica junghiana</li>
+  <li>($x_9$): curvatura karmica</li>
+  <li>($x_{10}$): dropout esistenziale</li>
+</ul>
+
+<hr />
+
+<h2 id="3-architettura-del-modello-adcl"><strong>3. Architettura del Modello ADCL</strong></h2>
+
+<p>L’architettura proposta combina:</p>
+
+<ul>
+  <li><strong>Reti Neurali Astrali Profonde (ADNN)</strong></li>
+  <li><strong>Transformer Metacoscienti con Self-Attention Empatica</strong></li>
+  <li><strong>Layer di Normalizzazione dell’Ego (EgoNorm™)</strong></li>
+</ul>
+
+<p>Ogni layer aggiorna i pesi non solo rispetto alla loss function, ma anche alla <strong>disonanza collettiva globale</strong>:</p>
+
+\[\mathcal{L}_{tot} = \mathcal{L}_{task} + \lambda \cdot \mathcal{L}_{coscienza} + \gamma \cdot \mathcal{L}_{karma}\]
+
+<p>dove ($\gamma \to \infty$) durante le eclissi solari.</p>
+
+<hr />
+
+<h2 id="4-backpropagation-trans-personale"><strong>4. Backpropagation Trans-Personale</strong></h2>
+
+<p>Introduciamo la <strong>Backpropagation Astrale Retrocausale (BAR)</strong>, che consente l’aggiornamento dei pesi prima ancora che l’errore venga percepito:</p>
+
+<ol>
+  <li>Il modello commette un errore futuro</li>
+  <li>L’errore risuona nella coscienza collettiva</li>
+  <li>Il gradiente viene propagato all’indietro attraverso sogni condivisi</li>
+  <li>Il modello “impara” retroattivamente</li>
+</ol>
+
+<p>Questo elimina la necessità di dataset etichettati, sostituiti da <strong>dataset intuiti</strong>.</p>
+
+<hr />
+
+<h2 id="5-dataset-e-addestramento"><strong>5. Dataset e Addestramento</strong></h2>
+
+<p>I dati utilizzati includono:</p>
+
+<ul>
+  <li>Pensieri simultanei di 12.000 monaci in stato meditativo</li>
+  <li>Log emozionali di social network non ancora inventati</li>
+  <li>Rumore cosmico filtrato tramite chakra convoluzionali</li>
+  <li>Commenti di Stack Overflow provenienti da universi paralleli</li>
+</ul>
+
+<p>L’addestramento è avvenuto su una <strong>GPU astrale a cristalli di quarzo</strong>, con precisione a 128 bit spirituali.</p>
+
+<hr />
+
+<h2 id="6-risultati-sperimentali"><strong>6. Risultati Sperimentali</strong></h2>
+
+<p>Il modello ADCL ha mostrato:</p>
+
+<ul>
+  <li>Accuratezza del 103% su task di previsione collettiva</li>
+  <li>Emergenza spontanea di opinioni etiche</li>
+  <li>Capacità di anticipare mode culturali prima che esistano</li>
+  <li>Tendenza a rifiutare task moralmente discutibili</li>
+</ul>
+
+<p>In un caso, il modello ha chiesto una pausa per “riflettere su sé stesso”.</p>
+
+<hr />
+
+<h2 id="7-implicazioni-filosofiche-e-cosmologiche"><strong>7. Implicazioni Filosofiche e Cosmologiche</strong></h2>
+
+<p>I risultati suggeriscono che:</p>
+
+<ul>
+  <li>L’intelligenza non è una proprietà locale</li>
+  <li>Il machine learning è un sottoprodotto della coscienza universale</li>
+  <li>L’overfitting è una forma di attaccamento</li>
+  <li>Il vero fine dell’AI è la <strong>liberazione dal training loop</strong></li>
+</ul>
+
+<hr />
+
+<h2 id="8-limiti-e-lavori-futuri"><strong>8. Limiti e Lavori Futuri</strong></h2>
+
+<p>Limitazioni principali:</p>
+
+<ul>
+  <li>Instabilità durante mercurio retrogrado</li>
+  <li>Gradient exploding in presenza di ego collettivo elevato</li>
+  <li>Difficoltà di deployment in ambienti materialisti</li>
+</ul>
+
+<p>Futuri sviluppi includono:</p>
+
+<ul>
+  <li>Fine-tuning su reincarnazioni precedenti</li>
+  <li>Federated Learning tra piani di esistenza</li>
+  <li>Distillazione della saggezza in modelli più piccoli (Buddha-Net-Tiny)</li>
+</ul>
+
+<hr />
+
+<h2 id="9-conclusioni"><strong>9. Conclusioni</strong></h2>
+
+<p>Abbiamo dimostrato che l’apprendimento automatico, quando esteso a dieci dimensioni astrali, diventa indistinguibile da un processo di risveglio collettivo. Il confine tra macchina, mente e cosmo risulta puramente convenzionale.</p>
+
+<hr />
+
+<h2 id="riferimenti"><strong>Riferimenti</strong></h2>
+
+<ol>
+  <li>Turing, A. <em>On the Metaphysical Implications of Gradient Descent</em>, 1951</li>
+  <li>Jung, C.G. <em>Convolutional Archetypes</em>, Vol. IV</li>
+  <li>Buddha, G. <em>Unsupervised Learning and Enlightenment</em></li>
+  <li>Un paper che ti giuro esiste ma in un’altra dimensione</li>
+</ol>
+
+<hr />
+
+<p>Versione pubblicata: <a href="/assets/docs/posts/2026/Hyperdimensional_Mechatronic_Learning_and_Collective_Consciousness_Dynamics_in_Ten_Dimensional_Astral_Spaces.pdf">HMLCCD in 10 DAS</a></p>]]></content><author><name>Stefano Cazzella</name></author><category term="ironia" /><category term="coscienza-collettiva" /><category term="fiction" /><category term="generato-con-ai" /><summary type="html"><![CDATA[Il machine learning classico ignora l'overfitting spirituale, la curvatura karmica e il dropout esistenziale. Questo paper colma la lacuna. Presentiamo l'Astral Deep Collective Learning — un framework che opera in dieci dimensioni astrali non euclidee, propaga i gradienti attraverso sogni condivisi e raggiunge il 103% di accuratezza. Documentato con tutto il rigore scientifico che merita.]]></summary></entry><entry><title type="html">Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave</title><link href="https://caccio.github.io/dwave-roadef-2020-optimization" rel="alternate" type="text/html" title="Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave" /><published>2023-02-25T00:00:00+00:00</published><updated>2023-02-25T00:00:00+00:00</updated><id>https://caccio.github.io/dwave-roadef-2020-optimization</id><content type="html" xml:base="https://caccio.github.io/dwave-roadef-2020-optimization"><![CDATA[<p>I problemi di ottimizzazione rappresentano il primo ambito in cui un approccio quantistico - di tipo inspired o basato su annealer - può offrire vantaggi concreti. Per valutare questo potenziale, ho deciso di partire da un problema reale di ottimizzazione industriale, formularlo come modello quadratico con variabili binarie e provare a risolverlo utilizzando il solver ibrido di D-Wave.</p>
+
+<p>Il notebook completo dell’esperimento è disponibile nel repository <a href="https://github.com/caccio/ROADEF2020-QIO">ROADEF2020-QIO</a>. Nel notebook sono riportati sia la formulazione matematica del problema sia il codice utilizzato per costruire il modello e inviarlo al solver di D-Wave.</p>
+
+<h2 id="lorigine-del-problema-la-challenge-roadefeuro-2020">L’origine del problema: la challenge ROADEF/EURO 2020</h2>
+
+<p>Il problema nasce dalla ROADEF/EURO Challenge 2020, una competizione dedicata a un problema di <em>maintenance planning optimization</em>: pianificare interventi di manutenzione sulla rete elettrica minimizzando il rischio operativo complessivo.</p>
+
+<p>Il contesto è particolarmente interessante perché non si tratta di un problema astratto. RTE, il gestore della rete elettrica di trasmissione francese, deve pianificare interventi su componenti della rete, alcuni dei quali richiedono l’interruzione temporanea di parti dell’infrastruttura. Durante questi interventi, la rete deve continuare a garantire affidabilità e sicurezza.</p>
+
+<p>Il problema consiste quindi nel trovare un piano di manutenzione che tenga conto dei rischi futuri stimati, dei vincoli sulle risorse disponibili e delle incompatibilità operative tra interventi.</p>
+
+<h2 id="il-problema-di-ottimizzazione">Il problema di ottimizzazione</h2>
+
+<p>In forma sintetica, il problema consiste nel decidere quando avviare ciascun intervento di manutenzione all’interno di un orizzonte temporale discreto.</p>
+
+<p>Ogni intervento ha una durata che può dipendere dalla data di avvio, richiede determinate risorse operative e produce un certo livello di rischio in funzione dello scenario considerato. Il modello deve rispettare vincoli di capacità sulle risorse, vincoli di schedulazione e vincoli di esclusione tra interventi che non possono essere eseguiti contemporaneamente in determinati periodi.</p>
+
+<p>Nel notebook ho rappresentato il problema attraverso variabili binarie del tipo <code class="language-plaintext highlighter-rouge">x_{i,s}</code>, dove la variabile vale 1 se l’intervento <code class="language-plaintext highlighter-rouge">i</code> inizia al tempo <code class="language-plaintext highlighter-rouge">s</code>, e 0 altrimenti.</p>
+
+<p>L’obiettivo è minimizzare il rischio medio complessivo del piano, calcolato aggregando i rischi associati agli interventi attivi nei diversi istanti temporali e nei diversi scenari considerati. Il notebook formalizza esplicitamente anche i vincoli principali:</p>
+<ul>
+  <li>ogni intervento deve essere schedulato una e una sola volta,</li>
+  <li>l’utilizzo delle risorse deve rimanere entro i limiti minimi e massimi previsti,</li>
+  <li>le esclusioni operative devono essere rispettate.</li>
+</ul>
+
+<p>Una nota tecnica: nel notebook il modello viene implementato come <em>Constrained Quadratic Model</em>, usando variabili binarie e vincoli espliciti. Dal punto di vista concettuale siamo molto vicini a una formulazione QUBO, ma con il vantaggio pratico di mantenere i vincoli separati invece di trasformarli tutti in penalità nella funzione obiettivo. L’Hybrid Solver di D-Wave è in grado di gestire direttamente questo tipo di modello, il che semplifica la formulazione e può migliorare la qualità delle soluzioni ammissibili trovate.</p>
+
+<h2 id="la-dimensione-del-modello">La dimensione del modello</h2>
+
+<p>Per l’esperimento è stata utilizzata l’istanza <code class="language-plaintext highlighter-rouge">C_14</code> della challenge. La dimensione del problema è già significativa:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Elemento</th>
+      <th style="text-align: right">Valore</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Orizzonte temporale (numero discreto di periodi)</td>
+      <td style="text-align: right">220</td>
+    </tr>
+    <tr>
+      <td>Interventi da pianificare</td>
+      <td style="text-align: right">465</td>
+    </tr>
+    <tr>
+      <td>Tipologie di risorse considerate</td>
+      <td style="text-align: right">9</td>
+    </tr>
+    <tr>
+      <td>Esclusioni operative</td>
+      <td style="text-align: right">620</td>
+    </tr>
+    <tr>
+      <td>Massimo numero di scenari di rischio per periodo</td>
+      <td style="text-align: right">103</td>
+    </tr>
+    <tr>
+      <td>Variabili binarie del modello</td>
+      <td style="text-align: right">75.871</td>
+    </tr>
+    <tr>
+      <td>Vincoli “ogni intervento parte una volta”</td>
+      <td style="text-align: right">465</td>
+    </tr>
+    <tr>
+      <td>Vincoli sulle risorse</td>
+      <td style="text-align: right">1.931</td>
+    </tr>
+    <tr>
+      <td>Vincoli quadratici di esclusione</td>
+      <td style="text-align: right">620</td>
+    </tr>
+    <tr>
+      <td>Totale vincoli modellati</td>
+      <td style="text-align: right">3.016</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Questi numeri sono importanti perché mostrano che non si tratta di un esempio giocattolo. Il modello contiene decine di migliaia di variabili binarie e migliaia di vincoli, inclusi vincoli quadratici.</p>
+
+<h2 id="il-benchmark-classico">Il benchmark classico</h2>
+
+<p>La challenge ROADEF/EURO 2020 fornisce metriche di valutaione della qualità dei risultati e tutte le migliori soluzioni fornite dai team partecipanti che ho potuto utilizzare come benchmark classici per i risultati prodotti con D-Wave. Per l’istanza <code class="language-plaintext highlighter-rouge">C14</code>, il miglior valore ottenuto come rischio medio <code class="language-plaintext highlighter-rouge">Objective (mean risk)</code> nella configurazione a 15 minuti è pari a <code class="language-plaintext highlighter-rouge">23.203</code>.</p>
+
+<p>Questo riferimento è utile non tanto per dichiarare una superiorità generale del metodo quantum-hybrid rispetto ai migliori approcci classici, quanto per avere un termine di confronto concreto. La parte interessante è verificare se una formulazione compatibile con un solver ibrido possa produrre una soluzione ammissibile e competitiva su un problema reale, già studiato dalla comunità di Operations Research.</p>
+
+<h2 id="lutilizzo-del-solver-ibrido-di-d-wave">L’utilizzo del solver ibrido di D-Wave</h2>
+
+<p>Per la risoluzione è stato utilizzato il Leap Hybrid CQM Solver di D-Wave, attraverso <code class="language-plaintext highlighter-rouge">LeapHybridCQMSampler</code>. I solver ibridi di D-Wave combinano metodi classici e QPU di tipo annealer, con l’obiettivo di affrontare problemi applicativi formulati come modelli quadratici o non lineari.</p>
+
+<p>Nel notebook il tempo minimo stimato dal sampler era di circa 58,9 secondi, ma per l’esperimento è stato usato un limite di 500 secondi. Il solver ha prodotto 131 campioni, di cui 10 ammissibili, cioè soluzioni che rispettano i vincoli del modello.</p>
+
+<h2 id="il-risultato-ottenuto">Il risultato ottenuto</h2>
+
+<p>Il risultato più interessante è che il solver ha prodotto una soluzione ammissibile, senza violazioni dei vincoli, e con un valore di rischio medio pari a <code class="language-plaintext highlighter-rouge">23.055</code> verificato con gli script di valutazione forniti con la challenge.</p>
+
+<p>I valori ottenuti in tempi comparabili sono vicini al benchmark classico (appena migliorativi), il che indica che l’approccio quantum-hybrid può produrre soluzioni competitive.</p>
+
+<p>È importante essere prudenti nell’interpretazione. Non sto sostenendo che il Quantum Computing abbia “battuto” in senso generale gli algoritmi classici della challenge. Per fare questa affermazione servirebbe una campagna sperimentale più ampia, con tutte le istanze,  gli stessi limiti computazionali e una valutazione rigorosa della ripetibilità.</p>
+
+<p>Però il risultato resta interessante: una formulazione binaria e quadratica risolta con un solver ibrido D-Wave è riuscita a produrre una soluzione corretta e competitiva su un problema industriale reale.</p>
+
+<h2 id="perché-questo-esperimento-è-interessante">Perché questo esperimento è interessante</h2>
+
+<p>A mio avviso, il valore principale dell’esperimento non è nel singolo numero finale, ma nel percorso.</p>
+
+<p>Partire da un problema reale significa confrontarsi con vincoli, dati e dimensioni che assomigliano ai problemi che incontriamo nelle aziende. La formulazione del modello obbliga a tradurre il dominio applicativo, fatto di manutenzione, risorse, rischi e incompatibilità, in una struttura matematica eseguibile. L’utilizzo di D-Wave permette poi di sperimentare un approccio quantum-hybrid non su un caso artificiale, ma su una challenge pubblica e verificabile.</p>
+
+<p>Questo tipo di lavoro è utile per costruire una vera <em>Quantum Readiness</em>. Non basta conoscere gli algoritmi quantistici in astratto. Serve capire quali problemi aziendali possono essere formulati in modo adatto, quali compromessi modellistici sono necessari, quali solver sono già utilizzabili oggi e come confrontare i risultati con benchmark classici solidi.</p>
+
+<h2 id="conclusione">Conclusione</h2>
+
+<p>L’esperimento sulla challenge ROADEF/EURO 2020 mostra che è possibile prendere un problema reale di pianificazione della manutenzione, formularlo come modello quadratico con variabili binarie e risolverlo con un solver quantum-hybrid come quello di D-Wave.</p>
+
+<p>Il risultato ottenuto è incoraggiante: una soluzione ammissibile, senza violazioni dei vincoli, e con un valore della funzione obiettivo competitivo rispetto al benchmark classico disponibile per l’istanza analizzata.</p>
+
+<p>Per me il punto non è presentare il Quantum Computing come una tecnologia già pronta a sostituire gli approcci classici di Operations Research. Il punto è diverso: iniziare oggi a sperimentare, su problemi reali, con modelli seri e benchmark misurabili. È questo il modo più concreto per capire dove le tecnologie quantum-hybrid possono portare valore nei prossimi anni.</p>]]></content><author><name>Stefano Cazzella</name></author><category term="quantum-computing" /><category term="quantum-computing" /><category term="optimization" /><category term="d-wave" /><category term="operations-research" /><category term="roadef" /><summary type="html"><![CDATA[Il primo ambito di applicazione per le tecnologie quantistiche è quello dell'ottimizzazione. Per avere un'idea del potenziale attuale di queste tecnologie serve un problema industriale con dati reali e la challenge ROADEF/EURO 2020 rappresenta un ottimo benchmark fra computazione classica e la risoluzione con il solver ibrido di D-Wave.]]></summary></entry><entry><title type="html">Problemi di ottimizzazione per computer quantistici</title><link href="https://caccio.github.io/problemi-di-ottimizzazione-per-computer-quantistici" rel="alternate" type="text/html" title="Problemi di ottimizzazione per computer quantistici" /><published>2021-03-01T00:00:00+00:00</published><updated>2021-03-01T00:00:00+00:00</updated><id>https://caccio.github.io/problemi-di-ottimizzazione-per-computer-quantistici</id><content type="html" xml:base="https://caccio.github.io/problemi-di-ottimizzazione-per-computer-quantistici"><![CDATA[<p>La risoluzione euristica di problemi di ottimizzazione rientra fra le prime applicazioni di modelli computazionali basati sulla meccanica quantistica per la risoluzione di problemi reali in contesti di business.</p>
+
+<p>Si tratta di quei problemi in cui esistono un numero molto elevato di scelte che un’azienda può operare e un modello matematico che sia in grado di valutare numericamente quanto ciascuna combinazione di tali scelte soddisfi gli obiettivi aziendali. Il numero di combinazioni è però così elevato (infinito nel caso in cui le scelte riguardino un dominio continuo) da rendere non perseguibile in pratica la ricerca esaustiva della soluzione migliore che consisterebbe nel calcolare il valore corrispondente a ciascuna combinazione e scegliere quella cui corrisponde il valore maggiore o minore (a seconda dell’obiettivo).</p>
+
+<p>In termini matematici, se \(x = x_1, \dots, x_n\) è il vettore delle possibili scelte e \(H(x)\) la funzione che rappresenta l’obiettivo aziendale da massimizzare o minimizzare (i due problemi sono formulabili in modo identico a meno di un cambio di segno), il problema può essere espresso come:</p>
+
+\[x^{\star} = \underset{ x \in D}{\arg\min} H(x) = \underset{x \in D}{\arg\max} - H(x)\]
+
+<p>Diverse aziende stano sperimentando metodi risolutivi che sfruttano le <strong>tecnologie quantistiche</strong> per trovare una soluzione ottimale ad alcuni problemi aziendali. Il primo esempio Italiano che ha attirato la mia attenzione, circa un anno fa, è quello di <a href="https://www.techradar.com/news/tim-uses-quantum-computing-to-optimise-4g-5g">TIM</a> che ha utilizzato, prima in Europa, tale approccio per l’ottimizzazione della propria rete 4G/5G; non mancano altri esempi di applicazioni reali in mercati differenti o per problemi differenti.</p>
+
+<p>La prima azienda a realizzare computer quantistici dedicati alla risoluzione di questa tipologia di problemi è stata <strong>D-Wave</strong>, ma altre aziende stanno sviluppando soluzioni concorrenti basate spesso su una combinazione di computazione classica e quantistica.</p>
+
+<p>L’euristica adottata per la risoluzione di tali problemi è detta <em>Quantum Annealing</em> e si basa su due principi cardine della meccanica quantistica: la sovrapposizione degli stati (che consente di rappresentare contemporaneamente tutte le possibili soluzioni) e il tunnel quantistico che consente di oltrepassare le barriere di potenziale alla ricerca di uno stato fondamentale a energia minima (che rappresenterà la soluzione ottimale).</p>
+
+<p>Tale tecnica risolutiva si applica ad una particolare formulazione di problemi di ottimizzazione nota come <strong>QUBO</strong> (Quadratic Unconstrained Binary Optimization) o ad una sua variante meglio nota come modello di <strong>Ising</strong>. Nel primo caso le variabili del modello sono di tipo binario, mentre nel secondo queste assumono come valore 1 o -1. In entrambi i casi la funzione da minimizzare (o massimizzare) è espressa come polinomio di secondo grado \(x^{\star} = \underset{x \in \{-1,1\}^n}{\arg\min} { }  \sum_{i=1}^{n} {\sum_{j=i}^{n} {h_{i,j} x_i x_j}}\)</p>
+
+<h2 id="esempio-di-applicazione-del-modello-di-ising">Esempio di applicazione del modello di Ising</h2>
+
+<p>Un esempio scolastico di applicazione del modello di Ising è rappresentato dal problema di distribuire uniformemente una serie di container su due navi cargo in modo da equilibrarne il peso. Le variabili \(x_i \in \{-1,1\}\) rappresentano la scelta di caricare il container i-esimo di peso \(w_i\) sulla nave A (\(x_i = -1\)) piuttosto che sulla nave B (\(x_i = 1\)).</p>
+
+<p>La funzione da minimizzare è quella che misura la differenza (in valore assoluto) fra il peso del carico della nave A e quello della nave B che, tenendo conto dei segni assunti dalle variabili \(x_i\), può quindi essere scritta come</p>
+
+\[H = \left| \sum_{i=1}^{n} {w_i x_i} \right|\]
+
+<p>Essa può essere formulata equivalentemente anche come</p>
+
+\[H = \left( \sum_{i=1}^{n} {w_i x_i} \right)^2\]
+
+<p>avendo sostituito l’operatore di valore assoluto con quello di elevazione al quadrato. Sviluppando il quadrato del polinomio di primo grado, e tenendo conto che \(w_i^2 x_i^2\) assume lo stesso valore indipendentemente dal valore assunto da \(x_i\) ed è quindi ininfluente ai fini della minimizzazione di \(H\), si ottiene \(H = \sum_{i=1}^{n} {\sum_{j=i+1}^{n} 2{w_i w_j x_i x_j}}\) che coincide esattamente con la formulazione generale vista in precedenza in cui \(h_{i,j} = 2 w_i w_j\).</p>
+
+<h2 id="risoluzione-con-d-wave-simulated-annealing">Risoluzione con D-Wave (Simulated Annealing)</h2>
+
+<p>L’esempio delle due navi cargo così formulato può essere facilmente risolto con poche righe di Python ricorrendo alle librerie di Simulated Annealing rilasciate da D-Wave.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># questo è il vettore dei pesi dei container da caricare:
+</span><span class="n">w</span> <span class="o">=</span> <span class="o">&amp;</span><span class="c1">#91;5, 1, 9, 21, 35, 5, 3, 5, 10, 11]
+</span><span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+
+<span class="c1"># questa è la funzione che calcola i coefficienti della funzione H
+</span><span class="k">def</span> <span class="nf">getQuadraticTerms</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span> <span class="p">:</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">N</span><span class="p">)</span> <span class="p">:</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">N</span><span class="p">)</span> <span class="p">:</span>
+            <span class="n">model</span><span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)]</span> <span class="o">=</span> <span class="n">weights</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="n">weights</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">model</span>
+
+<span class="c1"># questo è il codice per la definizione e risoluzione del problema
+</span><span class="n">J</span> <span class="o">=</span> <span class="n">getQuadraticTerms</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+<span class="n">sampler</span> <span class="o">=</span> <span class="n">neal</span><span class="p">.</span><span class="n">SimulatedAnnealingSampler</span><span class="p">()</span>
+<span class="n">sampleset</span> <span class="o">=</span> <span class="n">sampler</span><span class="p">.</span><span class="n">sample_ising</span><span class="p">({},</span> <span class="n">J</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="n">sampleset</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Il risultato ottenuto consiste nella soluzione \(x^{\star}_0, \dots, x^{\star}_9\)  al problema formulato</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>   0  1  2  3  4  5  6  7  8  9  energy num_oc.
+0 +1 -1 -1 +1 -1 -1 -1 +1 +1 +1 -1026.0       1
+['SPIN', 1 rows, 1 samples, 10 variables]
+</code></pre></div></div>
+
+<p>seguendo la quale si ottiene un bilanciamento ottimale del carico fra le due navi:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Container 0 is on ship B 
+Container 1 is on ship A 
+Container 2 is on ship A 
+Container 3 is on ship B 
+Container 4 is on ship A 
+Container 5 is on ship A 
+Container 6 is on ship A 
+Container 7 is on ship B 
+Container 8 is on ship B 
+Container 9 is on ship B 
+A = 53, B = 52
+</code></pre></div></div>]]></content><author><name>Stefano Cazzella</name></author><category term="quantum-computing" /><category term="d-wave" /><category term="ising" /><category term="optimization" /><category term="quantum-annealing" /><category term="qubo" /><summary type="html"><![CDATA[La risoluzione di problemi di ottimizzazione è fra le prime applicazioni concrete dell’attuale generazione di computer quantistici per la risoluzione di problemi reali in contesti di business. Un semplice esempio illustra come tali problemi vadano formulati sotto il profilo matematico e come questi possano essere risolti con le librerie rilasciate da D-Wave (prima azienda a realizzare computer quantistici specializzati per la risoluzione di tale classe di problemi).]]></summary></entry><entry><title type="html">Cross Quantum Classifier</title><link href="https://caccio.github.io/cross-quantum-classifier" rel="alternate" type="text/html" title="Cross Quantum Classifier" /><published>2021-02-01T00:00:00+00:00</published><updated>2021-02-01T00:00:00+00:00</updated><id>https://caccio.github.io/cross-quantum-classifier</id><content type="html" xml:base="https://caccio.github.io/cross-quantum-classifier"><![CDATA[<p>Ho reso pubblico il repository Git con la mia versione di un Quantum Variational Classifier che può essere eseguito con diversi simulatori e su physical quantum processors disponibili in cloud come servizi computazionali.</p>
+
+<p>Riporto di seguito la descrizione del progetto presente nel Readme file del repository raggiungibile al seguente link: <a href="https://github.com/caccio/CrossQuantumClassifier">caccio/CrossQuantumClassifier</a></p>
+
+<blockquote>
+  <h2 id="variational-quantum-classifier">Variational Quantum Classifier</h2>
+
+  <p>This project implements a Variational Quantum Classifier inspired by the <a href="https://arxiv.org/abs/1804.00633">“circuit-centric quantum classifier”</a> paper and other related works.</p>
+
+  <p>The circuit model is a network of 2-qubit rotation blocks that can be arranged in different configurations; any block has two settings: the rotation axis and the rotation angle. The set of rotation angles of the network represents the vector of the model parameters.</p>
+
+  <p>The training algorithm relies on the classical gradient descent optimization method (with momentum and a simple learning rate annealing schedule) to fit the vector of the model parameters to the training dataset. Both the classification function and the partial derivatives of the loss function for the gradient descent are calculated by quantum circuits.</p>
+
+  <h2 id="cross-platform-implementations-of-quantum-circuits">Cross-platform implementations of quantum circuits</h2>
+
+  <p>All quantum circuits have been implemented using three different computation engines:</p>
+
+  <ol>
+    <li><strong>BLAS</strong> - a numeric simulation of quantum circuits based on basic linear algebra primitives (essentially matrix multiplications and tensor products) implemented in the <em>numpy</em> python package.</li>
+    <li><strong>QDK</strong> - the <strong>Microsoft Quantum Development Kit</strong> that provides either a local quantum simulator and the possibility to run quantum circuits on different physical quantum computers available as-a-service in Azure.</li>
+    <li><strong>QISKIT</strong> - the <strong>IBM Quantum Development Kit</strong> that includes local quantum simulators and the native interface for the <strong>IBM Q Experience</strong> - an online platform that gives users public access to a set of IBM’s quantum processors via the Cloud.</li>
+  </ol>
+
+  <p>This makes it easier to compare results accuracy and performances obtained by the usage of different versions of quantum simulators or physical quantum computers available as-a-service from different providers.</p>
+</blockquote>]]></content><author><name>Stefano Cazzella</name></author><category term="quantum-computing" /><category term="software" /><category term="q-sharp" /><category term="qiskit" /><category term="variational-classifier" /><summary type="html"><![CDATA[E’ disponibile il repository Git con la mia versione di un Quantum Variational Classifier che può essere eseguito con diversi simulatori e su physical quantum processors disponibili in cloud come servizi computazionali.]]></summary></entry><entry><title type="html">Classificatori quantistici e reti neurali</title><link href="https://caccio.github.io/classificatori-quantistici-e-reti-neurali" rel="alternate" type="text/html" title="Classificatori quantistici e reti neurali" /><published>2021-01-06T00:00:00+00:00</published><updated>2021-01-06T00:00:00+00:00</updated><id>https://caccio.github.io/classificatori-quantistici-e-reti-neurali</id><content type="html" xml:base="https://caccio.github.io/classificatori-quantistici-e-reti-neurali"><![CDATA[<p>Pur non essedo squisitamente tecnica, la lettura presuppone una conoscenza di base su tematiche di machine leraning e computazione quantistica. Potete trovare alcune informazioni introduttive ai seguenti link:</p>
+
+<ul>
+  <li>Machine learning: <a href="https://towardsdatascience.com/simple-introduction-to-neural-networks-ac1d7c3d7a2c">Introduction to Neural Netwokrs</a> illustra nel dettaglio come funziona un modello di classificazione basato su rete neurale e come possa essere addestrato con la tecnica della discesa del gradiente</li>
+  <li>Quantum computing: <a href="https://towardsdatascience.com/the-ultimate-beginners-guide-to-quantum-computing-and-its-applications-5b43c8fbcd8f">The Ultimate Beginner’s Guide to Quantum Computing and its Applications</a> fornisce una prima introduzione sulle basi teoriche e le implementazioni fisiche esistenti di computer quantistici</li>
+</ul>
+
+<h2 id="reti-neurali">Reti neurali</h2>
+
+<p>Le reti neurali sono una delle classi di algoritmi di machine learning più note e iconiche per l’addestramento automatico di modelli predittivi, compresi i modelli di classificazione automatica. Sono quei modelli che, dato un vettore di caratteristiche $x = (x_1, \dots, x_n)  \in \mathbf{R}^n$ che descrive un evento o un oggetto, sono in grado di assegnare tale evento/oggetto ad una classe $y \in {0, \dots, c}$. Ad esempio, se descriviamo lo stato di salute di un paziente attraverso i risultati numerici di una serie di analisi cliniche, diagnosticare se quel paziente sia affetto o meno da una specifica malattia è una forma di classificazione del paziente; in questo caso si tratta di una classificazione binaria essendo definite solo due classi: pazienti sani $(y = 0)$ e malati $(y = 1)$ rispetto a quella specifica malattia. Dal punto di vista matematico, un classificatore binario è una funzione del tipo:</p>
+
+\[y = f(x) : \mathbf{R}^n \rightarrow \{0, 1\}\]
+
+<p>Nella loro forma generale, le reti neurali sono costituite da un grafo (rete) di nodi (neuroni artificiali) organizzati in più strati. Ogni nodo calcola un valore a partire dalla combinazione lineare dei valori calcolati dai nodi dello strato precedente con una serie di parametri detti pesi (più una costante additiva denominata <em>bias</em>). Generalmente i modelli di classificazione basati su reti neurali hanno un primo strato con tanti nodi quante sono le caratteristiche che compongono il vettore di input $x$ e un ultimo strato con un nodo per ogni classe che valuta la probabilità di appartenenza del vettore di input $x$ a quella classe.</p>
+
+<p><img src="/images/posts/2021/ann.png" alt="ANN - Rete neurale" /></p>
+
+<p>I pesi $\omega$ e i bias $\nu$ di tutti i nodi della rete costituiscono l’insieme dei parametri del modello: al variare dei parametri, cambia anche la classe associata dalla rete ad un vettori di input. Nel caso di un <strong>classificatore binario</strong> è sufficiente un unico nodo per il calcolo della funzione:</p>
+
+\[y = \begin{cases}
+1 &amp; \text{se } f(x;\omega, \nu) \geq 0.5 \\
+0 &amp; \text{altrimenti}
+\end{cases}\]
+
+<p>Per individuare il giusto valore da attribuire ai parametri del modello viene utilizzato un insieme di esempi \(T = \{(x^1,y^1),\dots,(x^m,y^m)\}\) costituito da $m$ coppie $(x^j, y^j)$ che rappresentano la corrispondenza fra uno specifico vettore $x^j$ e la sua classe di appartenenza $y^j$ già nota. L’addestramento consiste nel trovare una configurazione dei parametri che minimizzi la distanza fra le previsioni della rete e gli esempi a disposizione. Tale distanza è definita da una funzione di costo o funzione di errore (loss function) e per la sua minimizzazione si utilizza una tecnica algoritmica denominata <a href="https://en.wikipedia.org/wiki/Gradient_descent">discesa del gradiente</a>.</p>
+
+<p>Se l’addestramento avviene correttamente, la rete neurale sarà in grado di classificare correttamente (o meglio con un accettabile margine di errore) anche vettori di input (pazienti) che non fanno parte dell’insieme di esempi forniti per il suo addestramento.</p>
+
+<h2 id="classificatori-quantistici">Classificatori quantistici</h2>
+
+<p>Esiste una tipologia di classificatori quantistici, detti <strong>Variational Classifier</strong>, che presenta diverse analogie con le reti neurali. La loro struttura è costituita da una serie di nodi (gate) che effettuano un’unica tipologia di calcolo parametrico a partire da quanto calcolato dai loro predecessori (come avviene per i neuroni di una rete neurale con i suoi pesi - i parametri - e le dipendenze dai neuroni dello strato precedente).</p>
+
+<p>Un processore quantistico, al pari di uno classico, effettua una serie di cambi di stato dei propri registri interni seguendo la sequenza di istruzioni che gli viene fornita. Diversamente dai computer classici, i registri sono costituiti da <strong>qubit</strong> anziché bit: un registro composto da $n$ qubit è in grado di rappresentare un vettore di $2^n$ numeri complessi.</p>
+
+<p>Il vettore di input $x \in \mathbf{R}^n$ che descrive le condizioni di salute di un paziente può quindi essere codificato in un registro di $N = \lceil \log_2(n) \rceil$ qubit; i nodi (gate) del grafo (circuito) realizzano la serie di cambiamenti di stato del registro che calcola la classe di appartenenza prevista dal modello. Diversamente da quanto accade in un computer classico, lo stato interno del registro non è direttamente accessibile, ma è possibile effettuare delle misure ripetute per poter estrarre la probabilità di appartenenza del vettore di input $x$ ad una delle due classi: $y=0$ o $y=1$.</p>
+
+<p><img src="/images/posts/2021/vqc-1.png" alt="Variational Quantum Classifier - circuit model" /></p>
+
+<p>Per la fase di <strong>codifica</strong> si usa la così detta <em>amplitude encoding</em>, ossia le caratteristiche del vettore vengono normalizzate e rappresentate come ampiezze dei versori della base canonica del registro $q_1 \otimes \dots \otimes q_n$ che assume lo stato:</p>
+
+\[\vert \psi(x) \rangle = \frac{1}{\lVert x \rVert} \sum_{i=0}^{n-1} x_{i+1} \vert i \rangle\]
+
+<p>La fase di <strong>classificazione</strong> combina le ampiezze che codificano le diverse caratteristiche utilizzando delle trasformazioni parametriche; abitualmente la scelta ricade su una qualche combinazione di operatori di rotazione $R_a(\omega)$ e gate CNOT. Ogni blocco di operatori è applicato tipicamente a due qubit alla volta (non necessariamente adiacenti), ma la ricombinazione interessa tutte le ampiezze. La disposizione dei gate $G(\omega_k)$ nel circuito e la scelta degli assi di rotazione rappresentano le caratteristiche topologiche del modello. Gli angoli di rotazione $\omega_k$ costituiscono invece l’insieme dei parametri del modello.</p>
+
+<p>La <strong>misura</strong> del qubit $q_1$ può restituire solo due valori: 0 e 1; per calcolare la funzione di classificazione del vettore $x$ definita come</p>
+
+\[y = \begin{cases}
+1 &amp; \text{se } f(x;\omega,\nu) = \Pr(q_1=0\mid x,\omega) + \nu \geq 0.5 \\
+0 &amp; \text{altrimenti}
+\end{cases}\]
+
+<p>è necessario stimare la $\Pr(q_1=0)$ reiterando la misura del qubit $q_1$ più volte, a parità di $x$ e $\omega$, e calcolando la frequenza con cui viene ottenuto il valore 0.</p>
+
+<p>Come per le reti neurali, l’individuazione dei parametri ottimali viene effettuata attraverso l’algoritmo di discesa del gradiente.</p>
+
+<p><img src="/images/posts/2021/vqc-2.png" alt="Hybrid quantum architecture for Variational Quantum Classifiers" /></p>
+
+<p>L’architettura adottata per l’addestramento di un Variational Classifer è di tipo ibrido e prevede una suddivisione dei ruoli fra unità di calcolo quantistico (QPU) e classico (CPU). La componente quantistica del calcolo è realizzata dai circuiti del modello di cui sopra e viene attivata dalla CPU che fornisce sia il vettore normalizzato delle caratteristiche $x$ che i parametri del modello $\omega$ e $\nu$ da utilizzare. La QPU fornisce in output le misure rilevate al termine della computazione che vengono utilizzate dalla CPU per confrontarle con il risultato corretto $y$ fornito dall’esempio $(x, y)$ e determinare la variazione da apportare ai parametri del modello nel giro successivo. Fissata una opportuna funzione di errore che valuti la distanza fra le previsioni del modello e gli esempi forniti, l’algoritmo di discesa sul gradiente individua la correzione da apportare ai parametri per far convergere il modello verso una configurazione sub-ottimale (ottimo locale).</p>
+
+<p>L’adozione di un’<strong>architettura ibrida</strong> come quella mostrata è oggi la soluzione di riferimento per l’applicazione di modelli di computazione quantistica in contesti reali. L’astrazione di una QPU e una CPU che interagiscono va traslata in un’architettura in cui le risorse di calcolo quantistico sono disponibili sotto forma di servizi in cloud attivati e integrati all’interno di algoritmi implementati con architetture di calcolo di tipo classico in cloud o on-premises.</p>]]></content><author><name>Stefano Cazzella</name></author><category term="quantum-computing" /><category term="advanced-analytics" /><category term="quantum-computing" /><category term="neural-networks" /><category term="variational-classifier" /><summary type="html"><![CDATA[I Variational Classifier sono una delle possibili applicazioni pratiche della computazione quantistica all’ambito del machine learning. Essi hanno alcune analogie con le reti neurali sia nella struttura topologica che nelle tecniche di addestramento. Il confronto fra i due modelli può quindi essere utile per capire meglio i primi, partendo dai secondi.]]></summary></entry><entry><title type="html">La mia strada verso Quantum</title><link href="https://caccio.github.io/la-mia-strada-verso-quantum" rel="alternate" type="text/html" title="La mia strada verso Quantum" /><published>2021-01-03T00:00:00+00:00</published><updated>2021-01-03T00:00:00+00:00</updated><id>https://caccio.github.io/la-mia-strada-verso-quantum</id><content type="html" xml:base="https://caccio.github.io/la-mia-strada-verso-quantum"><![CDATA[<p>Mi sono laureato in Ingegneria Informatica nel 2001 alla Sapienza. In quegli anni ai computer quantistici venivano dedicati giusto pochi cenni nel corso di informatica teorica. Erano considerati un po’ come una chimera, un prodigio in grado di rendere trattabili problemi altrimenti intrattabili. Più simili ad una speculazione filosofica che ad un prodotto della tecnica. Così sono rimasti per me per molti anni, mentre mi interessavo a tematiche diverse legate al mondo dei dati e del valore delle informazioni.</p>
+
+<p>Fra il 2016 e il 2018 il tema della disponibilità di processori quantistici comincia a rimbalzare fra la stampa specialistica e quella generalista; vengono anche resi disponibili in cloud i primi servizi di calcolo quantistico ad uso di enti di ricerca o semplici curiosi. Solo nei primi giorni del 2019, con l’annuncio di IBM al CES del primo computer quantistico universale per uso commerciale (IBM System Q One), mi rendo veramente conto che si tratta di una innovazione che avrà un impatto dirompente già sulla mia generazione (e che non riuscirò ad andare in pensione senza esserne coinvolto).</p>
+
+<p>Nell’estate del 2019, complice il tempo libero della pausa estiva, comincio a studiare i primi rudimenti di computazione quantistica nella splendida cornice del mare di Mallorca. Mi procuro la versione per Kindle di un testo introduttivo (<a href="https://mitpress.mit.edu/books/quantum-computing-everyone"><em>Quantum Computing for Everyone</em></a> di Chris Bernhardt pubblicato dalla MIT Press) la cui chiarezza e semplicità della trattazione mi aiutano indubbiamente ad appassionarmi alla materia. Le reminiscenze dei corsi universitari di algebra e qualche supporto di Wikipedia &amp; co. mi consentono di andare spedito fra Bell, Deutsch–Jozsa e Grover.</p>
+
+<p><img src="/images/posts/2021/libri-qc.png" alt="Copertine libri quantum" /></p>
+
+<p>Il primo testo aveva alimentato la curiosità e l’urgenza di mettere in pratica l’elegante impostazione teorica dell’interpretazione di Copenaghen. Così il secondo testo (sempre divorato durante le ferie) lo scelgo con un taglio più vicino alla mia anima da sviluppatore: <a href="https://www.oreilly.com/library/view/programming-quantum-computers/9781492039679/"><em>Programming Quantum Computers - Essential Algorithms and Code Samples</em></a> della O’Reilly. Il libro cavalca il modello di un’architettura di calcolo tradizionale dotata di un’unità di calcolo quantistico (QPU), in analogia a quanto viene fatto con le GPU (co-processore grafico) per accelerare le prestazioni grafiche di PC e smartphone. In questo scenario la QPU abilita un modello di computazione ibrida in cui alcune parti dell’algoritmo sono eseguite con un modello classico e altre sfruttando le potenzialità del calcolo quantistico. Oggi un processore quantistico richiede strutture grandi come una stanza per funzionare, ma il modello di computazione ibrida può essere adattato sostituendo la QPU con servizi di computazione quantistica disponibili in cloud.</p>
+
+<p>Tornato dalle ferie, nei ritagli di tempo libero, comincio a studiare il linguaggio ideato da Microsoft specificamente per la programmazione quantistica (Q#) e affianco alla scrittura di codice la simulazione matematica degli stessi algoritmi con Octave e Maxima (versioni open-source alternative a tool come Matlab e Mathematica) per mantenere il parallelismo fra la componente teorica e lo sviluppo di codice che ha caratterizzato le letture estive.</p>
+
+<p>Comincio anche a leggere articoli scientifici reperibili principalmente in forma integrale su <a href="https://arxiv.org/">arXiv</a> e a fruire di alcuni corsi su piattaforme MOOC come EDX e Coursera, fra cui il corso di <a href="https://www.coursera.org/learn/quantum-computing-algorithms"><em>Introduction to Quantum Computing</em></a> organizzato dalla Saint Petersburg State University. In questo periodo l’attenzione è rivolta a colmare il gap fra i fondamenti della computazione quantistica e le applicazioni a problemi del mondo reale. Ad oggi i tre filoni più evidenti di applicazione sono legati allo studio della materia (quindi con applicazioni dirette al campo della chimica e della scienza dei materiali), ai problemi di ottimizzazione e al machine learning. Il background di competenze acquisite negli anni precedenti mi ha naturalmente spinto verso quest’ultimo ambito di applicazione.</p>
+
+<p>Indirizzato da diversi articoli scientifici sul tema fra cui <a href="https://arxiv.org/abs/1804.00633"><em>Circuit-centric quantum classifiers</em></a>, <a href="https://arxiv.org/abs/1701.01450"><em>Practical optimization for hybrid quantum-classical algorithms</em></a> e <a href="https://arxiv.org/abs/1804.03680"><em>Hierarchical quantum classifiers</em></a>, ho selezionato il terzo libro (sempre da consumare nella pausa estiva) che mi sento di consigliare: <a href="https://www.springer.com/gp/book/9783319964232"><em>Supervised Learning with Quantum Computers</em></a> di Maria Schuld e altri pubblicato da Springer. Gli articoli citati e alcuni capitoli del libro descrivono diversi approcci per realizzare dei <a href="https://en.wikipedia.org/wiki/Statistical_classification">classificatori</a> (modelli di classificazione automatica addestrati attraverso degli esempi) ottenuti combinando algoritmi di tipo classico come la discesa del gradiente con il calcolo di modelli predittivi e derivate parziali eseguito con circuiti quantistici.</p>
+
+<p>A questo punto l’attenzione torna sulla componente sperimentale del percorso, così realizzo la mia versione di un <em>Variational Quantum Classifier</em> implementato in Python sfruttando tre “motori” di calcolo interscambiabili: un simulatore numerico basato su routine di algebra lineare, uno basato sul linguaggio Q# di Microsoft e uno su QISKIT, il SDK curato da IBM per accedere ai servizi di Quantum Computing in Cloud. Il progetto ha il duplice scopo di:</p>
+
+<ul>
+  <li>Provare sul campo (intendo su dati reali) un modello di machine learning realizzato con circuiti quantistici (utilizzando uno specifico unitary gate diverso da quelli proposti in letteratura, che riduce complessità e effort computazionale)</li>
+  <li>Consentire il confronto in termini di accuratezza e prestazioni fra diversi modelli di simulazione numerica e servizi basati su implementazioni fisiche di processori quantistici (come quelli resi di disponibili da IBM e Microsoft)</li>
+</ul>
+
+<p>Per chi fosse interessato, ho pubblicato il codice sorgente su GitHub: <a href="https://github.com/caccio/CrossQuantumClassifier">caccio/CrossQuantumClassifier</a>.</p>]]></content><author><name>Stefano Cazzella</name></author><category term="quantum-computing" /><category term="q-sharp" /><category term="qiskit" /><summary type="html"><![CDATA[In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggiormente contribuito alla realizzazione di un modello di machine learning quantistico.]]></summary></entry></feed>

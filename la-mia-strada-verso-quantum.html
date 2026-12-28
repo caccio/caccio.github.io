@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it" data-font-mode="editorial">
+<head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<title>La mia strada verso Quantum · Caccio&#39;s Blog</title><meta name="description" content="In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggi..." /><!-- Open Graph -->
+<meta property="og:title"       content="La mia strada verso Quantum" />
+<meta property="og:description" content="In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggi..." />
+<meta property="og:type"        content="article" />
+<meta property="og:url"         content="https://caccio.github.io/la-mia-strada-verso-quantum" />
+
+<!-- Canonical -->
+<link rel="canonical" href="https://caccio.github.io/la-mia-strada-verso-quantum" />
+
+<!-- SEO tag plugin --><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>La mia strada verso Quantum | Caccio’s Blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="La mia strada verso Quantum" />
+<meta name="author" content="Stefano Cazzella" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggiormente contribuito alla realizzazione di un modello di machine learning quantistico." />
+<meta property="og:description" content="In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggiormente contribuito alla realizzazione di un modello di machine learning quantistico." />
+<link rel="canonical" href="https://caccio.github.io/la-mia-strada-verso-quantum" />
+<meta property="og:url" content="https://caccio.github.io/la-mia-strada-verso-quantum" />
+<meta property="og:site_name" content="Caccio’s Blog" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-01-03T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="La mia strada verso Quantum" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Stefano Cazzella"},"dateModified":"2021-01-03T00:00:00+00:00","datePublished":"2021-01-03T00:00:00+00:00","description":"In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggiormente contribuito alla realizzazione di un modello di machine learning quantistico.","headline":"La mia strada verso Quantum","mainEntityOfPage":{"@type":"WebPage","@id":"https://caccio.github.io/la-mia-strada-verso-quantum"},"url":"https://caccio.github.io/la-mia-strada-verso-quantum"}</script>
+<!-- End Jekyll SEO tag -->
+<!-- RSS -->
+<link rel="alternate" type="application/rss+xml"
+      title="Caccio&#39;s Blog"
+      href="/feed.xml" />
+
+<!-- Google Fonts: tutte e tre le varianti di pairing pre-caricate -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+     rel="stylesheet" />
+
+<!-- CSS principale -->
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- MathJax 3 — caricato solo se il post ha has_math: true oppure math: true (retrocompat.) --><!-- Mermaid — caricato solo se il post ha has_mermaid: true --></head>
+<body class="blog-root" data-cards="minimal"><header class="bh">
+  <div class="bh-inner">
+    <a class="bh-brand" href="/">
+      <span class="dot"></span>
+      <span>Caccio&rsquo;s Blog</span>
+      <span class="sub">/ note tecniche di Stefano Cazzella</span>
+    </a>
+
+    <nav class="bh-nav" aria-label="Navigazione principale">
+      <a href="/"
+         >
+        Home
+      </a>
+      <a href="/aree/"
+         >
+        Aree
+      </a>
+      <a href="/punti/"
+         >
+        Punti
+      </a>
+      <a href="/about/"
+         >
+        About
+      </a>
+    </nav>
+  </div>
+</header>
+<main class="b-page narrow"><div class="post-hd">
+    <a class="back" href="/">← tutti i post</a>
+
+    <div class="cats"><a class="cat" data-cat="quantum-computing" href="/aree/quantum-computing/">Quantum</a></div>
+
+    <h1>La mia strada verso Quantum</h1><p class="deck">In questo post è riassunto il percorso fatto per approfondire alcuni aspetti della computazione quantistica indicando libri, articoli e corsi che hanno maggiormente contribuito alla realizzazione di un modello di machine learning quantistico.</p><div class="post-meta-row">
+      <span class="meta">
+        <span>3 Jan 2021</span>
+        <span class="sep">&middot;</span>
+        <span>5 min</span>
+      </span><span class="sep-dot">&bull;</span>
+        <div class="post-meta-tags"><a class="tag"
+   href="/punti/q-sharp/">
+  <span class="lbl">q-sharp</span></a>
+<a class="tag"
+   href="/punti/qiskit/">
+  <span class="lbl">qiskit</span></a>
+</div></div>
+  </div><div class="article">
+    <p>Mi sono laureato in Ingegneria Informatica nel 2001 alla Sapienza. In quegli anni ai computer quantistici venivano dedicati giusto pochi cenni nel corso di informatica teorica. Erano considerati un po’ come una chimera, un prodigio in grado di rendere trattabili problemi altrimenti intrattabili. Più simili ad una speculazione filosofica che ad un prodotto della tecnica. Così sono rimasti per me per molti anni, mentre mi interessavo a tematiche diverse legate al mondo dei dati e del valore delle informazioni.</p>
+
+<p>Fra il 2016 e il 2018 il tema della disponibilità di processori quantistici comincia a rimbalzare fra la stampa specialistica e quella generalista; vengono anche resi disponibili in cloud i primi servizi di calcolo quantistico ad uso di enti di ricerca o semplici curiosi. Solo nei primi giorni del 2019, con l’annuncio di IBM al CES del primo computer quantistico universale per uso commerciale (IBM System Q One), mi rendo veramente conto che si tratta di una innovazione che avrà un impatto dirompente già sulla mia generazione (e che non riuscirò ad andare in pensione senza esserne coinvolto).</p>
+
+<p>Nell’estate del 2019, complice il tempo libero della pausa estiva, comincio a studiare i primi rudimenti di computazione quantistica nella splendida cornice del mare di Mallorca. Mi procuro la versione per Kindle di un testo introduttivo (<a href="https://mitpress.mit.edu/books/quantum-computing-everyone"><em>Quantum Computing for Everyone</em></a> di Chris Bernhardt pubblicato dalla MIT Press) la cui chiarezza e semplicità della trattazione mi aiutano indubbiamente ad appassionarmi alla materia. Le reminiscenze dei corsi universitari di algebra e qualche supporto di Wikipedia &amp; co. mi consentono di andare spedito fra Bell, Deutsch–Jozsa e Grover.</p>
+
+<p><img src="/images/posts/2021/libri-qc.png" alt="Copertine libri quantum" /></p>
+
+<p>Il primo testo aveva alimentato la curiosità e l’urgenza di mettere in pratica l’elegante impostazione teorica dell’interpretazione di Copenaghen. Così il secondo testo (sempre divorato durante le ferie) lo scelgo con un taglio più vicino alla mia anima da sviluppatore: <a href="https://www.oreilly.com/library/view/programming-quantum-computers/9781492039679/"><em>Programming Quantum Computers - Essential Algorithms and Code Samples</em></a> della O’Reilly. Il libro cavalca il modello di un’architettura di calcolo tradizionale dotata di un’unità di calcolo quantistico (QPU), in analogia a quanto viene fatto con le GPU (co-processore grafico) per accelerare le prestazioni grafiche di PC e smartphone. In questo scenario la QPU abilita un modello di computazione ibrida in cui alcune parti dell’algoritmo sono eseguite con un modello classico e altre sfruttando le potenzialità del calcolo quantistico. Oggi un processore quantistico richiede strutture grandi come una stanza per funzionare, ma il modello di computazione ibrida può essere adattato sostituendo la QPU con servizi di computazione quantistica disponibili in cloud.</p>
+
+<p>Tornato dalle ferie, nei ritagli di tempo libero, comincio a studiare il linguaggio ideato da Microsoft specificamente per la programmazione quantistica (Q#) e affianco alla scrittura di codice la simulazione matematica degli stessi algoritmi con Octave e Maxima (versioni open-source alternative a tool come Matlab e Mathematica) per mantenere il parallelismo fra la componente teorica e lo sviluppo di codice che ha caratterizzato le letture estive.</p>
+
+<p>Comincio anche a leggere articoli scientifici reperibili principalmente in forma integrale su <a href="https://arxiv.org/">arXiv</a> e a fruire di alcuni corsi su piattaforme MOOC come EDX e Coursera, fra cui il corso di <a href="https://www.coursera.org/learn/quantum-computing-algorithms"><em>Introduction to Quantum Computing</em></a> organizzato dalla Saint Petersburg State University. In questo periodo l’attenzione è rivolta a colmare il gap fra i fondamenti della computazione quantistica e le applicazioni a problemi del mondo reale. Ad oggi i tre filoni più evidenti di applicazione sono legati allo studio della materia (quindi con applicazioni dirette al campo della chimica e della scienza dei materiali), ai problemi di ottimizzazione e al machine learning. Il background di competenze acquisite negli anni precedenti mi ha naturalmente spinto verso quest’ultimo ambito di applicazione.</p>
+
+<p>Indirizzato da diversi articoli scientifici sul tema fra cui <a href="https://arxiv.org/abs/1804.00633"><em>Circuit-centric quantum classifiers</em></a>, <a href="https://arxiv.org/abs/1701.01450"><em>Practical optimization for hybrid quantum-classical algorithms</em></a> e <a href="https://arxiv.org/abs/1804.03680"><em>Hierarchical quantum classifiers</em></a>, ho selezionato il terzo libro (sempre da consumare nella pausa estiva) che mi sento di consigliare: <a href="https://www.springer.com/gp/book/9783319964232"><em>Supervised Learning with Quantum Computers</em></a> di Maria Schuld e altri pubblicato da Springer. Gli articoli citati e alcuni capitoli del libro descrivono diversi approcci per realizzare dei <a href="https://en.wikipedia.org/wiki/Statistical_classification">classificatori</a> (modelli di classificazione automatica addestrati attraverso degli esempi) ottenuti combinando algoritmi di tipo classico come la discesa del gradiente con il calcolo di modelli predittivi e derivate parziali eseguito con circuiti quantistici.</p>
+
+<p>A questo punto l’attenzione torna sulla componente sperimentale del percorso, così realizzo la mia versione di un <em>Variational Quantum Classifier</em> implementato in Python sfruttando tre “motori” di calcolo interscambiabili: un simulatore numerico basato su routine di algebra lineare, uno basato sul linguaggio Q# di Microsoft e uno su QISKIT, il SDK curato da IBM per accedere ai servizi di Quantum Computing in Cloud. Il progetto ha il duplice scopo di:</p>
+
+<ul>
+  <li>Provare sul campo (intendo su dati reali) un modello di machine learning realizzato con circuiti quantistici (utilizzando uno specifico unitary gate diverso da quelli proposti in letteratura, che riduce complessità e effort computazionale)</li>
+  <li>Consentire il confronto in termini di accuratezza e prestazioni fra diversi modelli di simulazione numerica e servizi basati su implementazioni fisiche di processori quantistici (come quelli resi di disponibili da IBM e Microsoft)</li>
+</ul>
+
+<p>Per chi fosse interessato, ho pubblicato il codice sorgente su GitHub: <a href="https://github.com/caccio/CrossQuantumClassifier">caccio/CrossQuantumClassifier</a>.</p>
+
+  </div><div class="article-foot"><div>
+      <div class="foot-section-label">punti</div>
+      <div class="tags-row"><a class="tag"
+   href="/punti/q-sharp/">
+  <span class="lbl">q-sharp</span></a>
+<a class="tag"
+   href="/punti/qiskit/">
+  <span class="lbl">qiskit</span></a>
+</div>
+    </div><div class="share">
+      <span>condividi</span>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fcaccio.github.io%2Fla-mia-strada-verso-quantum&text=La+mia+strada+verso+Quantum"
+         rel="noopener" target="_blank">x</a>
+      <span class="sep">&middot;</span>
+      <a href="https://mastodon.social/share?text=La+mia+strada+verso+Quantum%20https%3A%2F%2Fcaccio.github.io%2Fla-mia-strada-verso-quantum"
+         rel="noopener" target="_blank">mastodon</a>
+      <span class="sep">&middot;</span>
+      <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>this.textContent='copiato!').catch(()=>{})"
+              style="font:11px var(--mono);color:var(--fg-soft);cursor:pointer;border:0;background:0;padding:0">
+        link
+      </button>
+    </div>
+  </div><section style="margin-top: 56px">
+    <div class="section-head">
+      <h2>continua a leggere</h2>
+      <div class="line"></div>
+    </div>
+    <div class="post-list"><article class="post-card">
+  <div class="row1"><a class="cat" data-cat="quantum-computing" href="/aree/quantum-computing/">Quantum</a><span class="cat" style="--cat-color: var(--fg-mute)">software</span></div>
+  <h3>
+    <a class="post-card-link" href="/cross-quantum-classifier">Cross Quantum Classifier</a>
+  </h3><p class="ex">E’ disponibile il repository Git con la mia versione di un Quantum Variational Classifier che può essere eseguito con diversi simulatori e su physical quantum processors disponibili in cloud come servizi computazionali.</p><div class="row2">
+    <span class="meta">
+      <span>1 Feb 2021</span>
+      <span class="sep">&middot;</span>
+      <span>2 min</span>
+    </span>
+  </div>
+</article>
+</div>
+  </section></main>
+<footer class="bf">
+  <div>
+    <span>&copy; 2026 Caccio&rsquo;s Blog</span>
+    <span> &middot; </span>
+    <span>costruito con Jekyll + GitHub Pages</span>
+  </div>
+  <div class="legal">
+    <a href="/feed.xml">RSS</a>
+    <a href="https://github.com/caccio" rel="noopener">GitHub</a>
+    <a href="/about/">colophon</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it" data-font-mode="editorial">
+<head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<title>I costi unitari dell&#39;intelligenza a consumo · Caccio&#39;s Blog</title><meta name="description" content="Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di mo..." /><!-- Open Graph -->
+<meta property="og:title"       content="I costi unitari dell&#39;intelligenza a consumo" />
+<meta property="og:description" content="Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di mo..." />
+<meta property="og:type"        content="article" />
+<meta property="og:url"         content="https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/" />
+
+<!-- Canonical -->
+<link rel="canonical" href="https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/" />
+
+<!-- SEO tag plugin --><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>I costi unitari dell’intelligenza a consumo | Caccio’s Blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="I costi unitari dell’intelligenza a consumo" />
+<meta name="author" content="Stefano Cazzella" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di monetizzazione della frontiera, mentre il costo per token resta solo una misura parziale del costo reale di una soluzione AI." />
+<meta property="og:description" content="Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di monetizzazione della frontiera, mentre il costo per token resta solo una misura parziale del costo reale di una soluzione AI." />
+<link rel="canonical" href="https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/" />
+<meta property="og:url" content="https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/" />
+<meta property="og:site_name" content="Caccio’s Blog" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-05T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="I costi unitari dell’intelligenza a consumo" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Stefano Cazzella"},"dateModified":"2026-09-05T00:00:00+00:00","datePublished":"2026-09-05T00:00:00+00:00","description":"Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di monetizzazione della frontiera, mentre il costo per token resta solo una misura parziale del costo reale di una soluzione AI.","headline":"I costi unitari dell’intelligenza a consumo","mainEntityOfPage":{"@type":"WebPage","@id":"https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/"},"url":"https://caccio.github.io/post/2026/09/05/costi-unitari-intelligenza-consumo/"}</script>
+<!-- End Jekyll SEO tag -->
+<!-- RSS -->
+<link rel="alternate" type="application/rss+xml"
+      title="Caccio&#39;s Blog"
+      href="/feed.xml" />
+
+<!-- Google Fonts: tutte e tre le varianti di pairing pre-caricate -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+     rel="stylesheet" />
+
+<!-- CSS principale -->
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- MathJax 3 — caricato solo se il post ha has_math: true oppure math: true (retrocompat.) --><!-- Mermaid — caricato solo se il post ha has_mermaid: true --></head>
+<body class="blog-root" data-cards="minimal"><header class="bh">
+  <div class="bh-inner">
+    <a class="bh-brand" href="/">
+      <span class="dot"></span>
+      <span>Caccio&rsquo;s Blog</span>
+      <span class="sub">/ note tecniche di Stefano Cazzella</span>
+    </a>
+
+    <nav class="bh-nav" aria-label="Navigazione principale">
+      <a href="/"
+         >
+        Home
+      </a>
+      <a href="/aree/"
+         >
+        Aree
+      </a>
+      <a href="/punti/"
+         >
+        Punti
+      </a>
+      <a href="/about/"
+         >
+        About
+      </a>
+    </nav>
+  </div>
+</header>
+<main class="b-page narrow"><div class="post-hd">
+    <a class="back" href="/">← tutti i post</a>
+
+    <div class="cats"><a class="cat" data-cat="artificial-intelligence" href="/aree/artificial-intelligence/">AI</a></div>
+
+    <h1>I costi unitari dell&#39;intelligenza a consumo</h1><p class="deck">Il prezzo dell’intelligenza a consumo non sta scendendo allo stesso modo per tutti. Le curve di OpenAI, Anthropic e Google raccontano strategie diverse di monetizzazione della frontiera, mentre il costo per token resta solo una misura parziale del costo reale di una soluzione AI.</p><div class="post-meta-row">
+      <span class="meta">
+        <span>5 Sep 2026</span>
+        <span class="sep">&middot;</span>
+        <span>12 min</span>
+      </span><span class="sep-dot">&bull;</span>
+        <div class="post-meta-tags"><a class="tag"
+   href="/punti/ai/">
+  <span class="lbl">ai</span></a>
+<a class="tag"
+   href="/punti/generative-ai/">
+  <span class="lbl">generative-ai</span></a>
+<a class="tag"
+   href="/punti/llm/">
+  <span class="lbl">llm</span></a>
+<a class="tag"
+   href="/punti/pricing/">
+  <span class="lbl">pricing</span></a>
+<a class="tag"
+   href="/punti/token/">
+  <span class="lbl">token</span></a>
+</div></div>
+  </div><div class="article">
+    <p>Il prezzo dei token è diventato una delle misure più citate quando si parla del costo della Generative AI. È comodo, apparentemente oggettivo e facile da mettere in una tabella: dollari per milione di token in input, dollari per milione di token in output.</p>
+
+<p>Il token è in realtà l’<strong>unità discreta in cui viene suddiviso il flusso di contenuti scambiato con il modello</strong>, non l’unità minima del valore del servizio offerto dal modello stesso. Due modelli con prezzi simili possono comportarsi in modo molto diverso; due modelli con prezzi molto differenti possono invece produrre costi comparabili sullo stesso workflow, se quello più capace richiede meno iterazioni, meno correzioni o meno orchestrazione (overo meno token scambiati con il modello).</p>
+
+<p>Ciononostante è comunque interessante osservare come stanno evolvendo i listini, perché offrono lo spunto per riflettere sull’efficienza tecnologica e sulle strategie commerciali dei principali provider.</p>
+
+<p>Ho quindi provato a confrontare l’evoluzione del prezzo dei modelli di frontiera di OpenAI, Anthropic e Google, concentrandomi sul costo dei token di output (quelli più direttamente associabili al concetto di produzione di contenuti/erogazione di un servizio).</p>
+
+<h2 id="perché-confrontare-i-costi-dei-token-è-difficile">Perché confrontare i costi dei token è difficile</h2>
+
+<p>Il primo problema è che non tutti i token sono uguali e il loro costo dipende da molteplici fattori.</p>
+
+<p>Questo non soltanto perché i provider utilizzano tokenizer differenti per cui la stessa frase può essere codificata in modi diversi (e con un numero di token diverso), ma anche perché il pricing è diventato molto più articolato. Cache, batch, priority o flex processing, long context, data residency, grounding e tool specifici introducono tariffe differenti. Il list price input/output è quindi soltanto il primo livello della funzione di costo.</p>
+
+<p>La finestra di contesto aggiunge un’ulteriore variabile: alcuni modelli applicano tariffe differenti oltre determinate soglie. Nei workload basati su grandi documenti, codebase o conversazioni persistenti, questa differenza può diventare significativa.</p>
+
+<p>Ci sono poi molteplici altri fattori che determinano il reale costo progettuale della AI Generativa a partire dall’architettura dell’applicazione con retrieval, tool calling, contesto ripetuto, verifiche automatiche e soprattutto workflow agentici che moltiplicano chiamate e token consumati.</p>
+
+<p>Per questo <strong>il prezzo per token non può essere utilizzato direttamente come misura del costo di un progetto</strong>. Può però essere un buon indicatore per osservare come i provider stanno prezzando l’accesso alla frontiera tecnologica.</p>
+
+<h2 id="la-serie-storica-dei-modelli-frontier">La serie storica dei modelli frontier</h2>
+
+<p>Partiamo dall’approccio che ho utilizzato per ricostruire le curve di prezzo dei modelli di frontiera attraverso cui analizzare i trend, i tempi delle evoluzioni tecnologiche e le strategie commerciali dei principali provider.</p>
+
+<p>Nella ricostruzione delle curve di prezzo, per ciascun provider ho considerato, in ciascun momento temporale, il modello general-purpose o di reasoning di massima capacità effettivamente disponibile attraverso una API commerciale, sulla base del posizionamento del vendor e delle prestazioni pubblicate.</p>
+
+<p>Non ho quindi necessariamente seguito una specifica nomenclatura dei modelli: se una versione di Sonnet superava le capacità del precedente modello Opus, oppure l’evoluzione della linea Flash supera il precedente Pro, ho considerato il nuovo modello posizionato dal vendor stesso come il modello di frontiera del momento.</p>
+
+<p>Come indicatore economico ho adottato il list price standard per milione di token di output, escludendo Batch, Priority e altre modalità particolari e utilizzando, dove previsto, il tier standard della finestra di contesto.</p>
+
+<p><img src="/images/posts/2026/frontier_models_costs.png" alt="Curva dei prezzi per milione di token di output dei modelli di frontiera, in scala logaritmica" /></p>
+
+<p>L’asse verticale è in <strong>scala logaritmica</strong>: ogni tacca corrisponde a un ordine di grandezza nel prezzo per milione di token di output. È un dettaglio importante, perché la scala comprime visivamente distanze che in realtà sono molto grandi. La separazione tra la fascia di OpenAI e Anthropic - che per gran parte del periodo si muovono tra i 15 e i 75 dollari - e quella di Google - che scende fino a pochi dollari - sul grafico sembra contenuta, ma in scala lineare corrisponderebbe a un divario di quasi un intero ordine di grandezza.</p>
+
+<p>Il grafico evidenzia alcune dinamiche interessanti: le curve non si comportano tutte nello stesso modo e non sempre il modello più nuovo costa meno del precedente.</p>
+
+<h2 id="tre-curve-tre-strategie">Tre curve, tre strategie</h2>
+
+<p>Le tre serie mostrano che la riduzione del costo dei modelli di frontiera non segue una traiettoria unica. OpenAI ha alternato fasi di forte compressione del prezzo a fasi di riposizionamento verso l’alto. Dopo la discesa GPT-4 → GPT-4 Turbo → GPT-4o, l’arrivo dei reasoning model riporta temporaneamente il costo della frontiera su livelli più elevati; con GPT-5 la capacità di reasoning viene progressivamente riassorbita nel flagship general-purpose a prezzi molto più bassi. GPT-5.6 Sol prosegue questa normalizzazione, mentre GPT-6 Astra, a $50/M output, introduce un nuovo riposizionamento premium. La curva OpenAI appare quindi come il risultato di una continua ricerca del punto di equilibrio tra capacità di punta, inference compute e monetizzazione.</p>
+
+<p>Anthropic segue una politica più stabile e segmentata. La frontiera passa da Opus a Sonnet quando quest’ultimo raggiunge prestazioni superiori a un prezzo molto più basso, per poi tornare verso tier premium con Opus 4 e successivamente Fable. La dinamica suggerisce una strategia in cui le riduzioni di costo ottenute da una generazione non vengono necessariamente trasferite in modo permanente al modello di punta: una parte dell’efficienza viene utilizzata per creare nuovi livelli di capacità e mantenere una chiara differenziazione commerciale tra i tier.</p>
+
+<p>La traiettoria di Google è invece <strong>nettamente più deflazionistica</strong>. La frontiera passa dalla famiglia Pro a Flash mentre le prestazioni continuano a crescere e il prezzo degli output token scende fino a pochi dollari per milione. Il dato è particolarmente significativo perché i benchmark non mostrano un divario di capacità proporzionale al divario di prezzo: Gemini rimane un modello efficace, con costi e throughput molto più favorevoli. Google sembra quindi competere meno sulla monetizzazione dell’ultimo incremento di capacità e più sulla compressione sistematica del costo della capacità frontier, probabilmente favorita dalla scala, dall’integrazione verticale dello stack e dalla possibilità di valorizzare Gemini attraverso un ecosistema di prodotti molto più ampio.</p>
+
+<h2 id="google-gioca-una-partita-diversa">Google gioca una partita diversa</h2>
+
+<p>La dinamica dei prezzi di Google merita qualche riflessione aggiuntiva.</p>
+
+<p>Il confronto con benchmark prestazionali indipendenti suggerisce che Google non stia ottenendo quel prezzo molto più basso semplicemente offrendo un modello molto meno capace. Prendendo come riferimento l’<a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-2">Artificial Analysis Intelligence Index</a>, nelle configurazioni a elevato reasoning effort il quadro attuale è approssimativamente questo:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modello, effort elevato</th>
+      <th style="text-align: right">AA Intelligence Index v4.2</th>
+      <th style="text-align: right">Output price</th>
+      <th style="text-align: right">Output speed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Claude Fable 5.1 – max</strong></td>
+      <td style="text-align: right"><strong>57</strong></td>
+      <td style="text-align: right"><strong>$50/M</strong></td>
+      <td style="text-align: right">~67 tok/s</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-6 Astra – max</strong></td>
+      <td style="text-align: right"><strong>55</strong></td>
+      <td style="text-align: right"><strong>$50/M</strong></td>
+      <td style="text-align: right">~73 tok/s</td>
+    </tr>
+    <tr>
+      <td><strong>Gemini 3.8 Flash – high</strong></td>
+      <td style="text-align: right"><strong>47</strong></td>
+      <td style="text-align: right"><strong>$3.75/M</strong></td>
+      <td style="text-align: right">~311 tok/s</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Google quindi <strong>non è al vertice della classifica</strong> e il distacco prestazionale non è trascurabile, ma rimane molto più contenuto rispetto al divario economico. Inoltre ha un throughput (velocità di generazione degli output) significativamente superiore ai diretti concorrenti. È una scelta particolarmente rilevante per workload ad alto volume e sistemi agentici, dove una singola attività può generare decine o centinaia di chiamate al modello.</p>
+
+<h2 id="dietro-i-prezzi-ci-sono-strutture-economiche-diverse">Dietro i prezzi ci sono strutture economiche diverse</h2>
+
+<p>Una possibile spiegazione delle tre curve sta anche nella diversa struttura economica dei provider.</p>
+
+<p>OpenAI e Anthropic sono aziende sostanzialmente <strong>AI-native</strong>, nelle quali modelli, API e prodotti costruiti sopra i modelli rappresentano il core business dell’azienda. Nel 2026 entrambe hanno anche presentato la documentazione preliminare per una possibile IPO, pur senza definire necessariamente tempi definitivi per la quotazione. È ragionevole aspettarsi una crescente attenzione alla capacità di dimostrare eccellenza tecnologica nei modelli di frontiera sempre più avanzati, efficienza operativa e capacità di monetizzazione.</p>
+
+<p>Obiettivo principale è dimostrare la sostenibilità economica futura dell’enorme investimento in compute. La corsa al modello più avanzato richiede infatti ingenti risorse computazionali che sono oggi nella disponibilità di pochi grandi provider di hardware specializzato (come NVIDIA, AMD e la stessa Google) e datacenter su larga scala (hyperscale).</p>
+
+<p>NVIDIA è stata fondamentale per la crescita di OpenAI, ma l’azienda sta costruendo un portafoglio molto più diversificato che comprende Microsoft, AWS, AMD, Broadcom, CoreWeave, Oracle e altri provider e sta sviluppando propri acceleratori insieme a Broadcom. Anthropic segue a sua volta una strategia multi-hardware: utilizza AWS Trainium, Google TPU e NVIDIA GPU, con AWS come principale cloud e training partner.</p>
+
+<p>I legami fra queste aziende sono così stretti e intricati (tipicamente caratterizzati da partecipazioni incrociate e contratti circolari) da temere che la caduta di uno di questi attori possa avere effetti a catena sull’intero ecosistema facendo scoppiare la cosiddetta bolla della AI (ma questo è argomento per un altro post).</p>
+
+<p>Google parte però da una posizione strutturalmente differente.</p>
+
+<p>Alphabet dispone di fonti di ricavo molto diversificate — Search e advertising, YouTube, Cloud, Workspace, subscription — e Gemini può produrre valore non soltanto attraverso le API, ma aumentando competitività e ricavi dell’intero ecosistema.</p>
+
+<p>Inoltre Google controlla una porzione più ampia dello stack tecnologico. Accanto alle GPU NVIDIA, progetta da dieci anni le proprie TPU, oggi utilizzate per il training e il serving di Gemini su larga scala. Alphabet dichiara che nel solo 2025 le ottimizzazioni di modello, infrastruttura e utilizzo hanno ridotto del 78% il costo unitario di serving di Gemini.</p>
+
+<p>È quindi plausibile — non dimostrabile dal solo listino — che il pricing aggressivo di Gemini rifletta la combinazione di integrazione verticale, economie di scala e possibilità di monetizzare l’AI indirettamente attraverso altri business.</p>
+
+<p>Google può avere, in altre parole, una strategia e una funzione obiettivo diversa da quella di un pure player dei foundation model. Anche la complessa struttura del gruppo Alphabet può mettere in atto strategie diversificate che investono in filoni di ricerca alternativi (es. i world model sperimentati da DeepMind) senza puntare all’eccellenza di un unico modello e senza compromettere la trasformazione agentica del proprio core business.</p>
+
+<h2 id="domanda-più-veloce-dellofferta">Domanda più veloce dell’offerta</h2>
+
+<p>Quando le tecnologie maturano e si diffondono su larga scala diventano più efficienti, il loro costo unitario tende a scendere e le soluzioni più avanzate producono risultati migliori a parità di costo.</p>
+
+<p>Questo sta avvenendo anche nel caso dell’AI generativa (capacità che pochi anni fa erano disponibili soltanto nei modelli più costosi vengono progressivamente offerte da modelli molto più economici), ma non per i modelli di frontiera la cui realizzazione richiede ingenti risorse computazionali su larga scala. Uno dei temi da non trascurare per il prossimo futuro è costituito dall’equilibrio tra domanda e capacità di offerta.</p>
+
+<p>La domanda sta effettivamente crescendo e le sempre migliori abilità dei modelli ampliano gli ambiti di utilizzo effettivo e conseguentemente la domanda. Probabilmente però siamo solo agli inizi di una crescita esponenziale di questa curva di domanda: ad oggi la capacità delle aziende di introdurre tali tecnologie in modo pervasivo nei propri processi operativi e decisionali è ancora limitata. Sono presenti molti ostacoli per una adozione diffusa (anche questo è un valido argomento per altro post), ma è ragionevole pensare che - con l’accelerazione del processo di trasformazione dei grandi player sotto la pressione dei nuovi outsider - presto la curva di domanda potrebbe impennarsi.</p>
+
+<p>Sull’altro fronte esistono limiti tecnologici, vincoli infrastrutturali e costi operativi che impediscono alla capacità di offerta di crescere altrettanto rapidamente quanto la domanda. Il primo fra tutti è la <strong>disponibilità di hardware specializzato</strong>, come GPU, TPU e RAM, necessarie per il training e il serving dei modelli su larga scala. A questo si aggiungono pariteticamente i costi energetici e gli impatti ambientali legati alla creazione di nuovi datacenter. Operazione che di per sé richiede tempi tecnici di realizzazione, investimenti significativi e pianificazione a lungo termine. Inoltre la costruzione di nuovi datacenter sempre più spesso sta incontrando resistenze locali, normative più stringenti e difficoltà nell’ottenere le autorizzazioni necessarie. Questi fattori contribuiscono a mantenere la capacità di offerta relativamente rigida nel breve periodo.</p>
+
+<p>Questo potenziale <strong>squilibrio tra una domanda che potrebbe crescere velocemente e un’offerta che fatica a tenere il passo</strong> può contribuire ad un aumento dei prezzi unitari dei modelli di frontiera. Aumento che sarebbe difficile da riassorbire nel breve termine, soprattutto per aziende AI-native come OpenAI e Anthropic, in cui gli enormi investimenti necessari per ampliare capacità computazionale e infrastruttura devono progressivamente tradursi in crescita dei ricavi e margini sostenibili, esigenza destinata a diventare ancora più visibile con l’eventuale quotazione in borsa.</p>
+
+<h2 id="il-prezzo-del-token-non-è-il-costo-del-risultato">Il prezzo del token non è il costo del risultato</h2>
+
+<p>Il prezzo per token rimane un indicatore utile per osservare le politiche commerciali dei provider, ma non coincide con il costo reale di un task o di una soluzione.</p>
+
+<p>Un modello più costoso può risultare economicamente preferibile se raggiunge il risultato con meno iterazioni, meno verifiche e minore intervento umano; al contrario, un modello molto più economico può essere imbattibile su workload semplici, ripetitivi o fortemente parallelizzabili. Con reasoning e sistemi agentici il confronto diventa ancora più complesso, perché il consumo dipende anche da pianificazione, tool use, retry, retrieval, caching, verifiche automatiche e cicli intermedi. Il parametro economicamente più significativo sarebbe quindi il <strong>costo per task completato con il livello di qualità richiesto</strong>. Tecniche di harnessing più sofisticate possono inoltre aumentare l’efficacia dei modelli più economici e ridurne il gap rispetto a quelli frontier. Per questo il prezzo per milione di token è una componente necessaria dell’analisi economica, ma va sempre inserita in una valutazione più ampia del costo complessivo e della qualità del risultato.</p>
+
+<p>Per chi costruisce prodotti o sperimenta innovazione, la domanda giusta non è quale modello costi meno per milione di token. La domanda più utile diventa quale combinazione di modello, architettura e processo produce il risultato desiderato al costo complessivo più prevedibile.</p>
+
+
+  </div><div class="article-foot"><div>
+      <div class="foot-section-label">punti</div>
+      <div class="tags-row"><a class="tag"
+   href="/punti/ai/">
+  <span class="lbl">ai</span></a>
+<a class="tag"
+   href="/punti/generative-ai/">
+  <span class="lbl">generative-ai</span></a>
+<a class="tag"
+   href="/punti/llm/">
+  <span class="lbl">llm</span></a>
+<a class="tag"
+   href="/punti/pricing/">
+  <span class="lbl">pricing</span></a>
+<a class="tag"
+   href="/punti/token/">
+  <span class="lbl">token</span></a>
+</div>
+    </div><div class="share">
+      <span>condividi</span>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fcaccio.github.io%2Fpost%2F2026%2F09%2F05%2Fcosti-unitari-intelligenza-consumo%2F&text=I+costi+unitari+dell%27intelligenza+a+consumo"
+         rel="noopener" target="_blank">x</a>
+      <span class="sep">&middot;</span>
+      <a href="https://mastodon.social/share?text=I+costi+unitari+dell%27intelligenza+a+consumo%20https%3A%2F%2Fcaccio.github.io%2Fpost%2F2026%2F09%2F05%2Fcosti-unitari-intelligenza-consumo%2F"
+         rel="noopener" target="_blank">mastodon</a>
+      <span class="sep">&middot;</span>
+      <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>this.textContent='copiato!').catch(()=>{})"
+              style="font:11px var(--mono);color:var(--fg-soft);cursor:pointer;border:0;background:0;padding:0">
+        link
+      </button>
+    </div>
+  </div></main>
+<footer class="bf">
+  <div>
+    <span>&copy; 2026 Caccio&rsquo;s Blog</span>
+    <span> &middot; </span>
+    <span>costruito con Jekyll + GitHub Pages</span>
+  </div>
+  <div class="legal">
+    <a href="/feed.xml">RSS</a>
+    <a href="https://github.com/caccio" rel="noopener">GitHub</a>
+    <a href="/about/">colophon</a>
+  </div>
+</footer>
+</body>
+</html>

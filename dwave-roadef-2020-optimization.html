@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="it" data-font-mode="editorial">
+<head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<title>Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave · Caccio&#39;s Blog</title><meta name="description" content="Il primo ambito di applicazione per le tecnologie quantistiche è quello dell&#39;ottimizzazione. Per avere un&#39;idea del potenziale attuale di queste tecnologie se..." /><!-- Open Graph -->
+<meta property="og:title"       content="Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave" />
+<meta property="og:description" content="Il primo ambito di applicazione per le tecnologie quantistiche è quello dell&#39;ottimizzazione. Per avere un&#39;idea del potenziale attuale di queste tecnologie se..." />
+<meta property="og:type"        content="article" />
+<meta property="og:url"         content="https://caccio.github.io/dwave-roadef-2020-optimization" />
+
+<!-- Canonical -->
+<link rel="canonical" href="https://caccio.github.io/dwave-roadef-2020-optimization" />
+
+<!-- SEO tag plugin --><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave | Caccio’s Blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave" />
+<meta name="author" content="Stefano Cazzella" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Il primo ambito di applicazione per le tecnologie quantistiche è quello dell’ottimizzazione. Per avere un’idea del potenziale attuale di queste tecnologie serve un problema industriale con dati reali e la challenge ROADEF/EURO 2020 rappresenta un ottimo benchmark fra computazione classica e la risoluzione con il solver ibrido di D-Wave." />
+<meta property="og:description" content="Il primo ambito di applicazione per le tecnologie quantistiche è quello dell’ottimizzazione. Per avere un’idea del potenziale attuale di queste tecnologie serve un problema industriale con dati reali e la challenge ROADEF/EURO 2020 rappresenta un ottimo benchmark fra computazione classica e la risoluzione con il solver ibrido di D-Wave." />
+<link rel="canonical" href="https://caccio.github.io/dwave-roadef-2020-optimization" />
+<meta property="og:url" content="https://caccio.github.io/dwave-roadef-2020-optimization" />
+<meta property="og:site_name" content="Caccio’s Blog" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-02-25T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Stefano Cazzella"},"dateModified":"2023-02-25T00:00:00+00:00","datePublished":"2023-02-25T00:00:00+00:00","description":"Il primo ambito di applicazione per le tecnologie quantistiche è quello dell’ottimizzazione. Per avere un’idea del potenziale attuale di queste tecnologie serve un problema industriale con dati reali e la challenge ROADEF/EURO 2020 rappresenta un ottimo benchmark fra computazione classica e la risoluzione con il solver ibrido di D-Wave.","headline":"Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave","mainEntityOfPage":{"@type":"WebPage","@id":"https://caccio.github.io/dwave-roadef-2020-optimization"},"url":"https://caccio.github.io/dwave-roadef-2020-optimization"}</script>
+<!-- End Jekyll SEO tag -->
+<!-- RSS -->
+<link rel="alternate" type="application/rss+xml"
+      title="Caccio&#39;s Blog"
+      href="/feed.xml" />
+
+<!-- Google Fonts: tutte e tre le varianti di pairing pre-caricate -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+     rel="stylesheet" />
+
+<!-- CSS principale -->
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- MathJax 3 — caricato solo se il post ha has_math: true oppure math: true (retrocompat.) --><!-- Mermaid — caricato solo se il post ha has_mermaid: true --></head>
+<body class="blog-root" data-cards="minimal"><header class="bh">
+  <div class="bh-inner">
+    <a class="bh-brand" href="/">
+      <span class="dot"></span>
+      <span>Caccio&rsquo;s Blog</span>
+      <span class="sub">/ note tecniche di Stefano Cazzella</span>
+    </a>
+
+    <nav class="bh-nav" aria-label="Navigazione principale">
+      <a href="/"
+         >
+        Home
+      </a>
+      <a href="/aree/"
+         >
+        Aree
+      </a>
+      <a href="/punti/"
+         >
+        Punti
+      </a>
+      <a href="/about/"
+         >
+        About
+      </a>
+    </nav>
+  </div>
+</header>
+<main class="b-page narrow"><div class="post-hd">
+    <a class="back" href="/">← tutti i post</a>
+
+    <div class="cats"><a class="cat" data-cat="quantum-computing" href="/aree/quantum-computing/">Quantum</a></div>
+
+    <h1>Un esperimento di Quantum Optimization su un problema reale: dalla challenge ROADEF/EURO 2020 a D-Wave</h1><p class="deck">Il primo ambito di applicazione per le tecnologie quantistiche è quello dell'ottimizzazione. Per avere un'idea del potenziale attuale di queste tecnologie serve un problema industriale con dati reali e la challenge ROADEF/EURO 2020 rappresenta un ottimo benchmark fra computazione classica e la risoluzione con il solver ibrido di D-Wave.</p><div class="post-meta-row">
+      <span class="meta">
+        <span>25 Feb 2023</span>
+        <span class="sep">&middot;</span>
+        <span>7 min</span>
+      </span><span class="sep-dot">&bull;</span>
+        <div class="post-meta-tags"><a class="tag"
+   href="/punti/quantum-computing/">
+  <span class="lbl">quantum-computing</span></a>
+<a class="tag"
+   href="/punti/optimization/">
+  <span class="lbl">optimization</span></a>
+<a class="tag"
+   href="/punti/d-wave/">
+  <span class="lbl">d-wave</span></a>
+<a class="tag"
+   href="/punti/operations-research/">
+  <span class="lbl">operations-research</span></a>
+<a class="tag"
+   href="/punti/roadef/">
+  <span class="lbl">roadef</span></a>
+</div></div>
+  </div><div class="article">
+    <p>I problemi di ottimizzazione rappresentano il primo ambito in cui un approccio quantistico - di tipo inspired o basato su annealer - può offrire vantaggi concreti. Per valutare questo potenziale, ho deciso di partire da un problema reale di ottimizzazione industriale, formularlo come modello quadratico con variabili binarie e provare a risolverlo utilizzando il solver ibrido di D-Wave.</p>
+
+<p>Il notebook completo dell’esperimento è disponibile nel repository <a href="https://github.com/caccio/ROADEF2020-QIO">ROADEF2020-QIO</a>. Nel notebook sono riportati sia la formulazione matematica del problema sia il codice utilizzato per costruire il modello e inviarlo al solver di D-Wave.</p>
+
+<h2 id="lorigine-del-problema-la-challenge-roadefeuro-2020">L’origine del problema: la challenge ROADEF/EURO 2020</h2>
+
+<p>Il problema nasce dalla ROADEF/EURO Challenge 2020, una competizione dedicata a un problema di <em>maintenance planning optimization</em>: pianificare interventi di manutenzione sulla rete elettrica minimizzando il rischio operativo complessivo.</p>
+
+<p>Il contesto è particolarmente interessante perché non si tratta di un problema astratto. RTE, il gestore della rete elettrica di trasmissione francese, deve pianificare interventi su componenti della rete, alcuni dei quali richiedono l’interruzione temporanea di parti dell’infrastruttura. Durante questi interventi, la rete deve continuare a garantire affidabilità e sicurezza.</p>
+
+<p>Il problema consiste quindi nel trovare un piano di manutenzione che tenga conto dei rischi futuri stimati, dei vincoli sulle risorse disponibili e delle incompatibilità operative tra interventi.</p>
+
+<h2 id="il-problema-di-ottimizzazione">Il problema di ottimizzazione</h2>
+
+<p>In forma sintetica, il problema consiste nel decidere quando avviare ciascun intervento di manutenzione all’interno di un orizzonte temporale discreto.</p>
+
+<p>Ogni intervento ha una durata che può dipendere dalla data di avvio, richiede determinate risorse operative e produce un certo livello di rischio in funzione dello scenario considerato. Il modello deve rispettare vincoli di capacità sulle risorse, vincoli di schedulazione e vincoli di esclusione tra interventi che non possono essere eseguiti contemporaneamente in determinati periodi.</p>
+
+<p>Nel notebook ho rappresentato il problema attraverso variabili binarie del tipo <code class="language-plaintext highlighter-rouge">x_{i,s}</code>, dove la variabile vale 1 se l’intervento <code class="language-plaintext highlighter-rouge">i</code> inizia al tempo <code class="language-plaintext highlighter-rouge">s</code>, e 0 altrimenti.</p>
+
+<p>L’obiettivo è minimizzare il rischio medio complessivo del piano, calcolato aggregando i rischi associati agli interventi attivi nei diversi istanti temporali e nei diversi scenari considerati. Il notebook formalizza esplicitamente anche i vincoli principali:</p>
+<ul>
+  <li>ogni intervento deve essere schedulato una e una sola volta,</li>
+  <li>l’utilizzo delle risorse deve rimanere entro i limiti minimi e massimi previsti,</li>
+  <li>le esclusioni operative devono essere rispettate.</li>
+</ul>
+
+<p>Una nota tecnica: nel notebook il modello viene implementato come <em>Constrained Quadratic Model</em>, usando variabili binarie e vincoli espliciti. Dal punto di vista concettuale siamo molto vicini a una formulazione QUBO, ma con il vantaggio pratico di mantenere i vincoli separati invece di trasformarli tutti in penalità nella funzione obiettivo. L’Hybrid Solver di D-Wave è in grado di gestire direttamente questo tipo di modello, il che semplifica la formulazione e può migliorare la qualità delle soluzioni ammissibili trovate.</p>
+
+<h2 id="la-dimensione-del-modello">La dimensione del modello</h2>
+
+<p>Per l’esperimento è stata utilizzata l’istanza <code class="language-plaintext highlighter-rouge">C_14</code> della challenge. La dimensione del problema è già significativa:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Elemento</th>
+      <th style="text-align: right">Valore</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Orizzonte temporale (numero discreto di periodi)</td>
+      <td style="text-align: right">220</td>
+    </tr>
+    <tr>
+      <td>Interventi da pianificare</td>
+      <td style="text-align: right">465</td>
+    </tr>
+    <tr>
+      <td>Tipologie di risorse considerate</td>
+      <td style="text-align: right">9</td>
+    </tr>
+    <tr>
+      <td>Esclusioni operative</td>
+      <td style="text-align: right">620</td>
+    </tr>
+    <tr>
+      <td>Massimo numero di scenari di rischio per periodo</td>
+      <td style="text-align: right">103</td>
+    </tr>
+    <tr>
+      <td>Variabili binarie del modello</td>
+      <td style="text-align: right">75.871</td>
+    </tr>
+    <tr>
+      <td>Vincoli “ogni intervento parte una volta”</td>
+      <td style="text-align: right">465</td>
+    </tr>
+    <tr>
+      <td>Vincoli sulle risorse</td>
+      <td style="text-align: right">1.931</td>
+    </tr>
+    <tr>
+      <td>Vincoli quadratici di esclusione</td>
+      <td style="text-align: right">620</td>
+    </tr>
+    <tr>
+      <td>Totale vincoli modellati</td>
+      <td style="text-align: right">3.016</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Questi numeri sono importanti perché mostrano che non si tratta di un esempio giocattolo. Il modello contiene decine di migliaia di variabili binarie e migliaia di vincoli, inclusi vincoli quadratici.</p>
+
+<h2 id="il-benchmark-classico">Il benchmark classico</h2>
+
+<p>La challenge ROADEF/EURO 2020 fornisce metriche di valutaione della qualità dei risultati e tutte le migliori soluzioni fornite dai team partecipanti che ho potuto utilizzare come benchmark classici per i risultati prodotti con D-Wave. Per l’istanza <code class="language-plaintext highlighter-rouge">C14</code>, il miglior valore ottenuto come rischio medio <code class="language-plaintext highlighter-rouge">Objective (mean risk)</code> nella configurazione a 15 minuti è pari a <code class="language-plaintext highlighter-rouge">23.203</code>.</p>
+
+<p>Questo riferimento è utile non tanto per dichiarare una superiorità generale del metodo quantum-hybrid rispetto ai migliori approcci classici, quanto per avere un termine di confronto concreto. La parte interessante è verificare se una formulazione compatibile con un solver ibrido possa produrre una soluzione ammissibile e competitiva su un problema reale, già studiato dalla comunità di Operations Research.</p>
+
+<h2 id="lutilizzo-del-solver-ibrido-di-d-wave">L’utilizzo del solver ibrido di D-Wave</h2>
+
+<p>Per la risoluzione è stato utilizzato il Leap Hybrid CQM Solver di D-Wave, attraverso <code class="language-plaintext highlighter-rouge">LeapHybridCQMSampler</code>. I solver ibridi di D-Wave combinano metodi classici e QPU di tipo annealer, con l’obiettivo di affrontare problemi applicativi formulati come modelli quadratici o non lineari.</p>
+
+<p>Nel notebook il tempo minimo stimato dal sampler era di circa 58,9 secondi, ma per l’esperimento è stato usato un limite di 500 secondi. Il solver ha prodotto 131 campioni, di cui 10 ammissibili, cioè soluzioni che rispettano i vincoli del modello.</p>
+
+<h2 id="il-risultato-ottenuto">Il risultato ottenuto</h2>
+
+<p>Il risultato più interessante è che il solver ha prodotto una soluzione ammissibile, senza violazioni dei vincoli, e con un valore di rischio medio pari a <code class="language-plaintext highlighter-rouge">23.055</code> verificato con gli script di valutazione forniti con la challenge.</p>
+
+<p>I valori ottenuti in tempi comparabili sono vicini al benchmark classico (appena migliorativi), il che indica che l’approccio quantum-hybrid può produrre soluzioni competitive.</p>
+
+<p>È importante essere prudenti nell’interpretazione. Non sto sostenendo che il Quantum Computing abbia “battuto” in senso generale gli algoritmi classici della challenge. Per fare questa affermazione servirebbe una campagna sperimentale più ampia, con tutte le istanze,  gli stessi limiti computazionali e una valutazione rigorosa della ripetibilità.</p>
+
+<p>Però il risultato resta interessante: una formulazione binaria e quadratica risolta con un solver ibrido D-Wave è riuscita a produrre una soluzione corretta e competitiva su un problema industriale reale.</p>
+
+<h2 id="perché-questo-esperimento-è-interessante">Perché questo esperimento è interessante</h2>
+
+<p>A mio avviso, il valore principale dell’esperimento non è nel singolo numero finale, ma nel percorso.</p>
+
+<p>Partire da un problema reale significa confrontarsi con vincoli, dati e dimensioni che assomigliano ai problemi che incontriamo nelle aziende. La formulazione del modello obbliga a tradurre il dominio applicativo, fatto di manutenzione, risorse, rischi e incompatibilità, in una struttura matematica eseguibile. L’utilizzo di D-Wave permette poi di sperimentare un approccio quantum-hybrid non su un caso artificiale, ma su una challenge pubblica e verificabile.</p>
+
+<p>Questo tipo di lavoro è utile per costruire una vera <em>Quantum Readiness</em>. Non basta conoscere gli algoritmi quantistici in astratto. Serve capire quali problemi aziendali possono essere formulati in modo adatto, quali compromessi modellistici sono necessari, quali solver sono già utilizzabili oggi e come confrontare i risultati con benchmark classici solidi.</p>
+
+<h2 id="conclusione">Conclusione</h2>
+
+<p>L’esperimento sulla challenge ROADEF/EURO 2020 mostra che è possibile prendere un problema reale di pianificazione della manutenzione, formularlo come modello quadratico con variabili binarie e risolverlo con un solver quantum-hybrid come quello di D-Wave.</p>
+
+<p>Il risultato ottenuto è incoraggiante: una soluzione ammissibile, senza violazioni dei vincoli, e con un valore della funzione obiettivo competitivo rispetto al benchmark classico disponibile per l’istanza analizzata.</p>
+
+<p>Per me il punto non è presentare il Quantum Computing come una tecnologia già pronta a sostituire gli approcci classici di Operations Research. Il punto è diverso: iniziare oggi a sperimentare, su problemi reali, con modelli seri e benchmark misurabili. È questo il modo più concreto per capire dove le tecnologie quantum-hybrid possono portare valore nei prossimi anni.</p>
+
+  </div><div class="article-foot"><div>
+      <div class="foot-section-label">punti</div>
+      <div class="tags-row"><a class="tag"
+   href="/punti/quantum-computing/">
+  <span class="lbl">quantum-computing</span></a>
+<a class="tag"
+   href="/punti/optimization/">
+  <span class="lbl">optimization</span></a>
+<a class="tag"
+   href="/punti/d-wave/">
+  <span class="lbl">d-wave</span></a>
+<a class="tag"
+   href="/punti/operations-research/">
+  <span class="lbl">operations-research</span></a>
+<a class="tag"
+   href="/punti/roadef/">
+  <span class="lbl">roadef</span></a>
+</div>
+    </div><div class="share">
+      <span>condividi</span>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fcaccio.github.io%2Fdwave-roadef-2020-optimization&text=Un+esperimento+di+Quantum+Optimization+su+un+problema+reale%3A+dalla+challenge+ROADEF%2FEURO+2020+a+D-Wave"
+         rel="noopener" target="_blank">x</a>
+      <span class="sep">&middot;</span>
+      <a href="https://mastodon.social/share?text=Un+esperimento+di+Quantum+Optimization+su+un+problema+reale%3A+dalla+challenge+ROADEF%2FEURO+2020+a+D-Wave%20https%3A%2F%2Fcaccio.github.io%2Fdwave-roadef-2020-optimization"
+         rel="noopener" target="_blank">mastodon</a>
+      <span class="sep">&middot;</span>
+      <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>this.textContent='copiato!').catch(()=>{})"
+              style="font:11px var(--mono);color:var(--fg-soft);cursor:pointer;border:0;background:0;padding:0">
+        link
+      </button>
+    </div>
+  </div><section style="margin-top: 56px">
+    <div class="section-head">
+      <h2>continua a leggere</h2>
+      <div class="line"></div>
+    </div>
+    <div class="post-list"><article class="post-card">
+  <div class="row1"><a class="cat" data-cat="quantum-computing" href="/aree/quantum-computing/">Quantum</a></div>
+  <h3>
+    <a class="post-card-link" href="/quantum-readiness-qstack-2026">Quantum Readiness: riflessioni dal panel di Q.Stack 2026</a>
+  </h3><p class="ex">Le imprese sono pronte per la seconda rivoluzione quantistica? La Quantum Readiness non è solo una sfida tecnologica, ma una questione di preparazione strategica. Dal palco del Q.Stack 2026, una riflessione sulle domande che le imprese devono porsi oggi per non arrivare impreparate alla rivoluzione quantistica.</p><div class="row2">
+    <span class="meta">
+      <span>13 May 2026</span>
+      <span class="sep">&middot;</span>
+      <span>5 min</span>
+    </span>
+  </div>
+</article>
+<article class="post-card">
+  <div class="row1"><a class="cat" data-cat="quantum-computing" href="/aree/quantum-computing/">Quantum</a></div>
+  <h3>
+    <a class="post-card-link" href="/classificatori-quantistici-e-reti-neurali">Classificatori quantistici e reti neurali</a>
+  </h3><p class="ex">I Variational Classifier sono una delle possibili applicazioni pratiche della computazione quantistica all’ambito del machine learning. Essi hanno alcune analogie con le reti neurali sia nella struttura topologica che nelle tecniche di addestramento. Il confronto fra i due modelli può quindi essere utile per capire meglio i primi, partendo dai secondi.</p><div class="row2">
+    <span class="meta">
+      <span>6 Jan 2021</span>
+      <span class="sep">&middot;</span>
+      <span>7 min</span>
+    </span>
+  </div>
+</article>
+<article class="post-card">
+  <div class="row1"><a class="cat" data-cat="quantum-computing" href="/aree/quantum-computing/">Quantum</a></div>
+  <h3>
+    <a class="post-card-link" href="/problemi-di-ottimizzazione-per-computer-quantistici">Problemi di ottimizzazione per computer quantistici</a>
+  </h3><p class="ex">La risoluzione di problemi di ottimizzazione è fra le prime applicazioni concrete dell’attuale generazione di computer quantistici per la risoluzione di problemi reali in contesti di business. Un semplice esempio illustra come tali problemi vadano formulati sotto il profilo matematico e come questi possano essere risolti con le librerie rilasciate da D-Wave (prima azienda a realizzare computer quantistici specializzati per la risoluzione di tale classe di problemi).</p><div class="row2">
+    <span class="meta">
+      <span>1 Mar 2021</span>
+      <span class="sep">&middot;</span>
+      <span>5 min</span>
+    </span>
+  </div>
+</article>
+</div>
+  </section></main>
+<footer class="bf">
+  <div>
+    <span>&copy; 2026 Caccio&rsquo;s Blog</span>
+    <span> &middot; </span>
+    <span>costruito con Jekyll + GitHub Pages</span>
+  </div>
+  <div class="legal">
+    <a href="/feed.xml">RSS</a>
+    <a href="https://github.com/caccio" rel="noopener">GitHub</a>
+    <a href="/about/">colophon</a>
+  </div>
+</footer>
+</body>
+</html>
