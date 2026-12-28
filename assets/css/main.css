@@ -47,7 +47,7 @@
   --area-color: oklch(0.62 0.16 35);
 }
 
-[data-area=swe] {
+[data-area=software-industry] {
   --area-color: oklch(0.55 0.13 170);
 }
 
@@ -247,7 +247,7 @@ body {
 .cat[data-cat=ai] {
   --cat-color: oklch(0.62 0.16 35);
 }
-.cat[data-cat=swe] {
+.cat[data-cat=software-industry] {
   --cat-color: oklch(0.55 0.13 170);
 }
 .cat[data-cat=letture] {
@@ -827,7 +827,7 @@ body {
 .home-cat-dot[data-cat=ai] {
   --cat-color: oklch(0.62 0.16 35);
 }
-.home-cat-dot[data-cat=swe] {
+.home-cat-dot[data-cat=software-industry] {
   --cat-color: oklch(0.55 0.13 170);
 }
 .home-cat-dot[data-cat=letture] {
