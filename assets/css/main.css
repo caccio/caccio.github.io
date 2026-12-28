@@ -39,11 +39,11 @@
   --display-weight: 600;
 }
 
-[data-area=quantum] {
+[data-area=quantum-computing] {
   --area-color: oklch(0.55 0.16 270);
 }
 
-[data-area=ai] {
+[data-area=artificial-intelligence] {
   --area-color: oklch(0.62 0.16 35);
 }
 
@@ -51,8 +51,12 @@
   --area-color: oklch(0.55 0.13 170);
 }
 
-[data-area=letture] {
+[data-area=ironia] {
   --area-color: oklch(0.55 0.10 80);
+}
+
+[data-area=personal] {
+  --area-color: oklch(0.58 0.14 340);
 }
 
 .blog-root *,
@@ -241,17 +245,20 @@ body {
 .cat:hover {
   color: var(--fg);
 }
-.cat[data-cat=quantum] {
+.cat[data-cat=quantum-computing] {
   --cat-color: oklch(0.55 0.16 270);
 }
-.cat[data-cat=ai] {
+.cat[data-cat=artificial-intelligence] {
   --cat-color: oklch(0.62 0.16 35);
 }
 .cat[data-cat=software-industry] {
   --cat-color: oklch(0.55 0.13 170);
 }
-.cat[data-cat=letture] {
+.cat[data-cat=ironia] {
   --cat-color: oklch(0.55 0.10 80);
+}
+.cat[data-cat=personal] {
+  --cat-color: oklch(0.58 0.14 340);
 }
 
 .meta {
@@ -821,17 +828,20 @@ body {
   border-radius: 50%;
   background: var(--cat-color, var(--accent));
 }
-.home-cat-dot[data-cat=quantum] {
+.home-cat-dot[data-cat=quantum-computing] {
   --cat-color: oklch(0.55 0.16 270);
 }
-.home-cat-dot[data-cat=ai] {
+.home-cat-dot[data-cat=artificial-intelligence] {
   --cat-color: oklch(0.62 0.16 35);
 }
 .home-cat-dot[data-cat=software-industry] {
   --cat-color: oklch(0.55 0.13 170);
 }
-.home-cat-dot[data-cat=letture] {
+.home-cat-dot[data-cat=ironia] {
   --cat-color: oklch(0.55 0.10 80);
+}
+.home-cat-dot[data-cat=personal] {
+  --cat-color: oklch(0.58 0.14 340);
 }
 
 .home-cat-name {
